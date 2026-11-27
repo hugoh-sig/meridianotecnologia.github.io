@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verde orbital e verde percebido: um transecto de 4,5 km em Belo Horizonte · Nota técnica 1 · Meridiano Tecnologia</title>
+<meta name="description" content="Nota técnica: comparação, em 91 segmentos de 50 m, entre a vegetação medida por satélite e a vegetação visível em imagens 360° ao nível da rua.">
+<meta name="citation_title" content="Verde orbital e verde percebido: um transecto de 4,5 km em Belo Horizonte">
+<meta name="citation_author" content="Salis, Hugo">
+<meta name="citation_publication_date" content="2026/11/26">
+<meta name="citation_technical_report_institution" content="Meridiano Tecnologia">
+<meta name="citation_technical_report_number" content="1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+:root{--fundo:#fafafa;--texto:#111816;--verde:#1B4D3E;--escuro:#14211c;--linha:#dfe5e2;--suave:#5b6b64;--c-pos:#c8322e;--c-neg:#2b6cb0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+article{max-width:680px;margin:0 auto;padding:48px 24px 0}
+.sobre{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--verde)}
+h1{margin:0 0 16px;font-size:clamp(26px,3.6vw,38px);line-height:1.2;font-weight:700;color:var(--verde)}
+.autor{margin:0 0 24px;font-size:15px;color:var(--suave)}
+h2{font-size:21px;font-weight:700;color:var(--verde);margin:40px 0 8px}
+h3{font-size:17px;font-weight:700;margin:24px 0 4px}
+.resumo{border-left:3px solid var(--verde);padding:4px 0 4px 16px;margin:16px 0}
+.resumo h2{margin:0 0 4px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.resumo p{margin:0 0 8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--verde)}
+td.n,th.n{text-align:right}
+figure{margin:24px 0}
+figure img,figure svg{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{font-size:14px;color:var(--suave);margin-top:8px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duas div{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:6px}
+.duas img{position:absolute;bottom:0;left:50%;height:135%;width:auto;max-width:none;transform:translateX(-50%)}
+#disp text{font:12px Inter,system-ui,sans-serif;fill:var(--suave)}
+.citar{background:#f0f3f1;border-radius:6px;padding:12px 16px;font-size:15px}
+.chamada{display:inline-block;margin:8px 0;padding:8px 16px;background:var(--verde);color:#fff;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px}
+ol.refs{padding-left:20px;font-size:15px}
+a{color:var(--verde)}
+@media (max-width:600px){.duas{grid-template-columns:1fr}}
+main{max-width:none;padding-inline:0}
+article ul,article ol{padding-left:20px}
+article h1{margin-top:0}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="/">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-34,38 V-38 C-29,-12 -15,4 0,14 C15,4 29,-12 34,-38 V38" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="0" cy="31" r="7.5" fill="currentColor"/></svg>
+    <span>MERIDIANO TECNOLOGIA</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="/trabalhos.html">Trabalhos</a>
+    <a href="/metodo.html">Método</a>
+    <a href="/sobre.html">Sobre</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<p class="sobre">Nota técnica 1 · 26 de novembro de 2026</p>
+<h1>Verde orbital e verde percebido: um transecto de 4,5 km em Belo Horizonte</h1>
+<p class="autor">Hugo Salis · Meridiano Tecnologia, Belo Horizonte, MG</p>
+
+<section class="resumo">
+<h2>Resumo</h2>
+<p>Índices orbitais de vegetação medem a área coberta por plantas; a experiência de quem circula depende do quanto dessa vegetação ocupa o campo de visão. Esta nota compara as duas grandezas ao longo de 4,54 km de vias de Belo Horizonte, divididos em 91 segmentos de 50 m. O verde visível foi medido em 339 imagens 360° por segmentação semântica; a vegetação orbital, pelo NDVI do Sentinel-2 (10 m). As duas medidas são fortemente associadas (r = 0,78), e ambas se associam negativamente à temperatura de superfície (r = −0,48 e −0,61). Em 18 segmentos elas divergem. Um mapa de altura de dossel com pixel de 1 m e a base municipal de parques foram usados como fontes independentes: a divergência junto a um parque foi confirmada, e a hipótese de que a divergência oposta decorreria da resolução do satélite não se sustentou. Os dados indicam uma diferença de geometria, e não de resolução, entre medir de cima e medir de dentro. Trata-se de uma única passagem, com a câmera dentro do veículo; os resultados descrevem o trajeto, não a cidade.</p>
+</section>
+
+<section class="resumo" lang="en">
+<h2>Abstract</h2>
+<p>Satellite vegetation indices measure the area covered by plants, whereas the experience of people moving through a city depends on how much of that vegetation fills their field of view. This note compares both quantities along a 4.54 km street transect in Belo Horizonte, Brazil, split into 91 segments of 50 m. Visible greenery was measured on 339 street-level 360° images by semantic segmentation; orbital vegetation by Sentinel-2 NDVI (10 m). The two measures are strongly associated (r = 0.78), and both are negatively associated with land surface temperature (r = −0.48 and −0.61). They diverge in 18 segments. A 1 m canopy height map and the municipal parks layer were used as independent sources: the divergence next to a park was confirmed, while the hypothesis that the opposite divergence stems from satellite resolution was not supported. The data point to a difference of geometry, not resolution, between measuring from above and from within. This is a single pass with the camera inside the vehicle; results describe the transect, not the city.</p>
+</section>
+
+<p><a class="chamada" href="/transecto/">Abrir a peça interativa</a></p>
+
+<h2>1. Pergunta</h2>
+<p>O índice de visão do verde (<i>Green View Index</i>), proposto por Yang et al. (2009) e automatizado com imagens de rua por Li et al. (2015), mede a fração de vegetação no campo de visão de um pedestre. Índices orbitais como o NDVI medem a vegetação em projeção vertical. A literatura registra que as duas abordagens divergem de forma sistemática em diferentes contextos urbanos (Huang et al., 2025). A pergunta desta nota é local e prática: ao longo de um mesmo trajeto, onde as duas medidas concordam, onde divergem, e a divergência se explica pela resolução do sensor orbital?</p>
+
+<h2>2. Dados</h2>
+<table>
+<tr><th>Fonte</th><th>O que fornece</th><th>Resolução e data</th></tr>
+<tr><td>GoPro MAX 2</td><td>Fotos 360° equirretangulares, com GPS</td><td>7680 × 3840 px, uma a cada 2 s; 26/11/2026, 13h35–13h55</td></tr>
+<tr><td>Garmin Instinct Solar</td><td>Trilha GPS, altitude barométrica, velocidade</td><td>1 Hz, mesma data</td></tr>
+<tr><td>Sentinel-2 (SR harmonizado)</td><td>NDVI</td><td>10 m; mediana de 01/12/2025 a 26/11/2026</td></tr>
+<tr><td>Landsat 8 e 9 (Coleção 2, Nível 2)</td><td>Temperatura de superfície</td><td>30 m (reamostrado); mesma janela</td></tr>
+<tr><td>Global Canopy Height (Meta e WRI)</td><td>Altura de dossel</td><td>1 m; imagens de anos anteriores a 2026</td></tr>
+<tr><td>IDE-BHGEO, Prefeitura de BH</td><td>Polígonos de parques municipais e praças</td><td>84 parques e 865 praças; consulta em 26/11/2026</td></tr>
+</table>
+
+<h2>3. Método</h2>
+<h3>3.1 Trajeto e segmentos</h3>
+<p>Das 560 fotos da sequência, 542 têm posição do GPS da câmera; as 18 iniciais, sem sinal, receberam a posição do Garmin. A trilha do Garmin apresentou atraso de cerca de 3 s em relação ao GPS da câmera, estimado por mínimo resíduo e corrigido; após a correção, as duas fontes concordam em 5,5 m (mediana), com 90% dos pontos abaixo de 19 m. Foram mantidas as 378 fotos com avanço de pelo menos 3 m desde a anterior, o que descarta as tomadas com o veículo parado. O percurso foi dividido em segmentos de 50 m de distância acumulada. Os primeiros 500 m (dez segmentos, 39 fotos) foram excluídos da análise e da publicação para não expor o ponto de partida. Restam 339 fotos, todas com posição do GPS da câmera, em 91 segmentos, ao longo de 4,54 km; todos os segmentos contêm ao menos uma foto.</p>
+<h3>3.2 Verde visível</h3>
+<p>A câmera estava sobre o painel, dentro do veículo. De cada foto foi usado o recorte correspondente ao para-brisa (guinada de −84° a +72°, inclinação de −14° a +70°). Cada recorte foi classificado pixel a pixel por um modelo BiSeNetV2 (Yu et al., 2021) treinado no conjunto Cityscapes (Cordts et al., 2016), com uma correção por cor e textura para céu nublado classificado como vegetação. A fração de cada classe foi ponderada pelo cosseno da inclinação, de modo a representar ângulo sólido. O indicador "verde visível" soma as classes vegetação e terreno gramado; o valor do segmento é a média das fotos nele contidas.</p>
+<h3>3.3 Indicadores orbitais</h3>
+<p>Para cada segmento calculou-se a média dos pixels num entorno de 30 m (distâncias e entornos geodésicos, em metros): NDVI (mediana anual, com máscara Cloud Score+ ≥ 0,60; Pasquarella et al., 2023), temperatura de superfície (banda termal, mediana anual com máscara de nuvem e sombra) e cobertura de copa, definida como a fração de pixels de 1 m com altura de dossel igual ou superior a 3 m (Tolan et al., 2024). Calculou-se ainda a distância de cada segmento ao parque municipal e à praça mais próximos.</p>
+<h3>3.4 Diferença de postos</h3>
+<p>Como as duas medidas têm unidades diferentes, a comparação foi feita por postos. Para cada segmento calculou-se a diferença entre o posto do verde visível e o posto do NDVI, que é o termo <i>d</i> do coeficiente de correlação de Spearman (1904), dividida pelo número de segmentos: D = (posto do verde visível − posto do NDVI) / 91. Não se trata de um índice composto nem envolve ponderação: é apenas a posição relativa de cada segmento nas duas ordenações. Valores positivos indicam trecho mais verde na rua do que o satélite sugere; negativos, o contrário. Para fins descritivos, chamamos de discordantes os segmentos com |D| ≥ 0,25; o limiar é uma convenção desta nota.</p>
+
+<h2>4. Resultados</h2>
+<h3>4.1 As duas escalas concordam na maior parte do trajeto</h3>
+<p>O verde visível variou de 0,4% a 69% entre segmentos (média de 26%); o NDVI, de 0,02 a 0,60 (média de 0,23). A correlação entre os dois é de 0,78 (0,78 por postos).</p>
+<figure>
+<svg id="disp" viewBox="0 0 720 420" role="img" aria-label="Dispersão entre NDVI e verde visível nos 91 segmentos"></svg>
+<figcaption>Figura 1. Verde visível ao nível da rua e NDVI nos 91 segmentos. Em vermelho, segmentos em que a rua é mais verde do que o satélite sugere (D ≥ 0,25); em azul, o contrário (D ≤ −0,25). Os números identificam os segmentos discutidos no texto.</figcaption>
+</figure>
+<table>
+<tr><th>Par de variáveis</th><th class="n">r de Pearson</th></tr>
+<tr><td>Verde visível × NDVI (10 m)</td><td class="n">0,78</td></tr>
+<tr><td>Verde visível × cobertura de copa (1 m)</td><td class="n">0,61</td></tr>
+<tr><td>NDVI (10 m) × cobertura de copa (1 m)</td><td class="n">0,81</td></tr>
+<tr><td>Verde visível × temperatura de superfície</td><td class="n">−0,48</td></tr>
+<tr><td>NDVI × temperatura de superfície</td><td class="n">−0,61</td></tr>
+<tr><td>Céu visível × temperatura de superfície</td><td class="n">0,46</td></tr>
+</table>
+<h3>4.2 Onde há verde, a superfície é mais fria</h3>
+<p>A temperatura de superfície variou de 29,0 °C a 34,5 °C. Agrupando os segmentos em terços pelo verde visível, a média é de 32,3 °C no terço menos verde e de 30,8 °C nos outros dois.</p>
+<h3>4.3 Dezoito segmentos discordantes, em dois sentidos</h3>
+<table>
+<tr><th>Grupo</th><th class="n">Segmentos</th><th class="n">Verde visível</th><th class="n">NDVI</th><th class="n">Copa (1 m)</th><th class="n">Parque mais próximo (mediana)</th></tr>
+<tr><td>Rua mais verde que o satélite</td><td class="n">6</td><td class="n">38%</td><td class="n">0,17</td><td class="n">12%</td><td class="n">997 m</td></tr>
+<tr><td>Satélite mais verde que a rua</td><td class="n">12</td><td class="n">19%</td><td class="n">0,32</td><td class="n">17%</td><td class="n">1.060 m</td></tr>
+<tr><td>Concordantes</td><td class="n">73</td><td class="n">26%</td><td class="n">0,22</td><td class="n">12%</td><td class="n">772 m</td></tr>
+</table>
+<p><b>Satélite mais verde que a rua.</b> Quatro dos doze segmentos (61 a 64) ficam a menos de 50 m de um parque municipal, segundo a base da prefeitura; nos segmentos 62 e 63 a distância é de 12,5 m. Ali o NDVI é de 0,35 e a cobertura de copa a 1 m chega a 29%, enquanto o verde visível é de 15%. As imagens mostram a via sobre um viaduto, com a vegetação ao lado e abaixo do nível da pista. Os outros oito segmentos desse grupo não foram examinados individualmente.</p>
+<p><b>Rua mais verde que o satélite.</b> Nos seis segmentos desse grupo (3, 9, 30, 34, 42 e 44), o verde visível vai de 15% a 54%, e o NDVI, de 0,03 a 0,28. A hipótese inicial era de diluição: copas isoladas se perderiam no pixel de 10 m. O mapa de 1 m não a sustenta: a cobertura de copa nesses segmentos fica entre 3% e 20%, coerente com o NDVI. Nas imagens dos dois casos mais marcados (segmentos 30 e 44), vê-se uma árvore de grande porte junto à pista.</p>
+<figure>
+<div class="duas">
+  <div><img src="../../transecto/img/GSAB5445.jpg" alt="Avenida com uma árvore de grande porte no canteiro, cuja copa cobre boa parte do campo de visão" loading="lazy"></div>
+  <div><img src="../../transecto/img/GSAB5551.jpg" alt="Via sobre um viaduto, com edifício à esquerda e a copa de um parque à direita, abaixo do nível da pista" loading="lazy"></div>
+</div>
+<figcaption>Figura 2. À esquerda, segmento 44: verde visível de 41%, NDVI de 0,13, copa a 1 m de 10%. À direita, segmento 62: verde visível de 15%, NDVI de 0,35, parque municipal a 12,5 m.</figcaption>
+</figure>
+
+<h2>5. Discussão</h2>
+<p>Os dois produtos orbitais, com resoluções de 10 m e 1 m, concordam mais entre si (r = 0,81) do que qualquer um deles com a medida feita na rua, e a cobertura de copa a 1 m não acrescenta poder explicativo ao NDVI para prever o verde visível (R² de 0,61 com as duas variáveis e de 0,60 só com o NDVI). A divergência observada não diminui com um sensor mais fino. A leitura compatível com os dados é geométrica: de cima mede-se área projetada; da rua, ângulo ocupado. Uma árvore próxima ao observador ocupa muito campo de visão com pouca área, e uma massa de vegetação vizinha, mas fora da via, ocupa muita área e pouco campo de visão.</p>
+<p>A consequência prática é que a exposição ao verde ao longo de uma via é uma grandeza própria, que precisa ser medida no nível da rua, e que a medida orbital permanece adequada para o que ela de fato mede: a quantidade de vegetação no território.</p>
+
+<h2>6. Limites</h2>
+<ul>
+<li>Estudo exploratório: a coleta antecedeu a pergunta. A comparação com o mapa de dossel e com a base de parques foi desenhada depois de observada a divergência, para testar as duas explicações propostas.</li>
+<li>Uma passagem, em um dia e um horário, em um sentido da via. Não há repetição que permita estimar variabilidade.</li>
+<li>Segmentos vizinhos não são independentes (autocorrelação de primeira ordem de 0,70 no verde visível e 0,90 no NDVI). Por isso não são apresentados valores de p; as correlações são descritivas.</li>
+<li>A câmera estava dentro do veículo. As frações valem para a janela do para-brisa, sujeita a reflexos, e não para a esfera completa; servem para comparar segmentos entre si, não com estudos que usam panoramas externos.</li>
+<li>A segmentação foi conferida visualmente em amostras; não houve validação quantitativa contra anotação manual.</li>
+<li>O posicionamento é de receptor de uso comum, com erro de alguns metros, da mesma ordem do pixel do Sentinel-2.</li>
+<li>O mapa de altura de dossel deriva de imagens de anos anteriores e é uma estimativa por modelo; árvores plantadas, removidas ou que cresceram desde então não estão representadas. O resultado da seção 4.3 não apoia a hipótese de diluição, mas não a exclui.</li>
+<li>O limiar |D| ≥ 0,25 é uma convenção; outros limiares mudam a contagem de segmentos discordantes.</li>
+</ul>
+
+<h2>7. Reprodutibilidade</h2>
+<p>As tabelas por segmento e por imagem estão disponíveis para download: <a href="../../transecto/dados/cruzamento_segmentos.csv">cruzamento por segmento (CSV)</a>, <a href="../../transecto/dados/segmentos.geojson">segmentos (GeoJSON)</a> e <a href="../../transecto/dados/indicadores_fotos.csv">indicadores por imagem (CSV)</a>. As imagens publicadas tiveram rostos e placas borrados; as originais não são distribuídas.</p>
+
+<h2>Como citar</h2>
+<p class="citar">Salis, H. (2026). <i>Verde orbital e verde percebido: um transecto de 4,5 km em Belo Horizonte</i>. Nota técnica 1. Belo Horizonte: Meridiano Tecnologia. Disponível em: https://meridianotecnologia.com.br/notas/transecto-bh/</p>
+
+<h2>Referências</h2>
+<ol class="refs">
+<li>Cordts, M., Omran, M., Ramos, S., Rehfeld, T., Enzweiler, M., Benenson, R., Franke, U., Roth, S., Schiele, B. (2016). The Cityscapes dataset for semantic urban scene understanding. <i>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 3213–3223. doi:10.1109/CVPR.2016.350</li>
+<li>Huang, Y. et al. (2025). No "true" greenery: deciphering the bias of satellite and street view imagery in urban greenery measurement. <i>Building and Environment</i>, 269, 112395.</li>
+<li>Li, X., Zhang, C., Li, W., Ricard, R., Meng, Q., Zhang, W. (2015). Assessing street-level urban greenery using Google Street View and a modified green view index. <i>Urban Forestry &amp; Urban Greening</i>, 14, 675–685. doi:10.1016/j.ufug.2015.06.006</li>
+<li>Pasquarella, V. J., Brown, C. F., Czerwinski, W., Rucklidge, W. J. (2023). Comprehensive quality assessment of optical satellite imagery using weakly supervised video learning. <i>Proceedings of the IEEE/CVF CVPR Workshops</i>, 2125–2135. doi:10.1109/CVPRW59228.2023.00206</li>
+<li>Spearman, C. (1904). The proof and measurement of association between two things. <i>The American Journal of Psychology</i>, 15(1), 72–101.</li>
+<li>Tolan, J. et al. (2024). Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar. <i>Remote Sensing of Environment</i>, 300, 113888. doi:10.1016/j.rse.2023.113888</li>
+<li>Yang, J., Zhao, L., McBride, J., Gong, P. (2009). Can you see green? Assessing the visibility of urban forests in cities. <i>Landscape and Urban Planning</i>, 91(2), 97–104. doi:10.1016/j.landurbplan.2008.12.004</li>
+<li>Yu, C., Gao, C., Wang, J., Yu, G., Shen, C., Sang, N. (2021). BiSeNet V2: bilateral network with guided aggregation for real-time semantic segmentation. <i>International Journal of Computer Vision</i>, 129(11), 3051–3068.</li>
+</ol>
+</article>
+</main>
+
+<footer>
+  <p>Meridiano Tecnologia · Belo Horizonte, MG · 2026</p>
+  <p><a href="https://wa.me/5531975097001">WhatsApp (31) 9 7509-7001</a> · <a href="mailto:hugo@meridianotecnologia.com.br">hugo@meridianotecnologia.com.br</a></p>
+  <p><a href="/privacidade.html">Privacidade</a></p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg",s=document.getElementById("disp"),W=720,H=420,L=56,R=16,T=16,B=48,ROT={3:1,9:1,30:1,34:1,42:1,44:1,62:1,14:1};
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.appendChild(e);return e}
+function br(v,c){return v.toFixed(c).replace(".",",")}
+fetch("../../transecto/dados/transecto.json").then(function(r){return r.json()}).then(function(d){
+  var X=function(v){return L+v/0.65*(W-L-R)},Y=function(v){return H-B-v/0.75*(H-T-B)},i;
+  for(i=0;i<=6;i++){var v=i*0.1;el("line",{x1:X(v),x2:X(v),y1:T,y2:H-B,stroke:"#e6ebe8"});el("text",{x:X(v),y:H-B+18,"text-anchor":"middle"},br(v,1))}
+  for(i=0;i<=7;i++){var u=i*0.1;el("line",{x1:L,x2:W-R,y1:Y(u),y2:Y(u),stroke:"#e6ebe8"});el("text",{x:L-8,y:Y(u)+4,"text-anchor":"end"},Math.round(u*100)+"%")}
+  el("text",{x:(L+W-R)/2,y:H-8,"text-anchor":"middle"},"NDVI do satélite (Sentinel-2, 10 m)");
+  el("text",{x:14,y:(T+H-B)/2,"text-anchor":"middle",transform:"rotate(-90 14 "+(T+H-B)/2+")"},"Verde visível ao nível da rua");
+  d.segs.forEach(function(g){var c=g.disc>=0.25?"#c8322e":g.disc<=-0.25?"#2b6cb0":"#1B4D3E",o=Math.abs(g.disc)>=0.25?1:0.45;
+    el("circle",{cx:X(g.ndvi),cy:Y(g.verde),r:Math.abs(g.disc)>=0.25?5.5:4,fill:c,"fill-opacity":o});
+    if(ROT[g.s])el("text",{x:X(g.ndvi)+8,y:Y(g.verde)+4,style:"fill:#111816;font-weight:600"},g.s)});
+});
+})();
+</script>
+</body>
+</html>

@@ -27,7 +27,7 @@
 <body>
 <header>
   <a class="marca" href="/">
-    <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="0" cy="0" r="50"/><path d="M0,-50 A28,50 0 0,0 0,50"/><path d="M0,-50 L0,50"/><path d="M0,0 L34,-34"/><path d="M0,0 L48,0"/><path d="M0,0 L34,34"/></g><g fill="currentColor"><circle cx="34" cy="-34" r="6"/><circle cx="48" cy="0" r="8"/><circle cx="34" cy="34" r="6"/><circle cx="0" cy="0" r="9"/></g></svg>
+    <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-34,38 V-38 C-29,-12 -15,4 0,14 C15,4 29,-12 34,-38 V38" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="0" cy="31" r="7.5" fill="currentColor"/></svg>
     <span>MERIDIANO TECNOLOGIA</span>
   </a>
   <nav aria-label="Principal">
@@ -40,6 +40,12 @@
   <h1>Trabalhos</h1>
 
   <div class="trabalho">
+    <a href="/transecto/"><img src="/transecto/video/transecto-indicadores-capa.jpg" width="1280" height="720" loading="lazy" alt="Quadro do Transecto BH: avenida de Belo Horizonte vista da rua, com o mapa do trajeto e as curvas de verde visível, NDVI e temperatura de superfície" style="display:block;width:100%;height:auto"></a>
+    <h2><a href="/transecto/">Transecto BH: a rua e o satélite na mesma medida</a></h2>
+    <p class="artefato-desc">4,5 km, 339 imagens 360°, 91 segmentos comparados com Sentinel-2 e Landsat. <a href="/notas/transecto-bh/">Nota técnica 1</a>.</p>
+  </div>
+
+  <div class="trabalho">
     <a href="/sensoriamento/">
       <picture>
         <source type="image/avif" sizes="(max-width: 728px) 100vw, 680px" srcset="/sensoriamento/img/tres-marias_cor_600.avif 600w, /sensoriamento/img/tres-marias_cor_1000.avif 1000w, /sensoriamento/img/tres-marias_cor_1600.avif 1600w">
@@ -50,11 +56,6 @@
     <p class="artefato-desc">72 imagens Sentinel-2, quatro geografias, o mesmo script.</p>
   </div>
 
-  <div class="trabalho">
-    <!-- Imagem de prévia do mapa entrará aqui, acima do título do artefato. -->
-    <h2><a href="/acesso-saude-bh/">Mapa de acesso à saúde, Belo Horizonte</a></h2>
-    <p class="artefato-desc">5.166 setores censitários, 155 unidades de saúde, distância medida pela rede de ruas.</p>
-  </div>
 
   <p>Esta página cresce conforme os projetos fecham.</p>
 </main>

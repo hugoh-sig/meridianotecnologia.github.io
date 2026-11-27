@@ -53,6 +53,22 @@ header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .abertura h1 { color: #fafafa; margin-top: 0; font-size: clamp(30px, 4.5vw, 42px); max-width: 17em; }
 .abertura-texto p { color: rgba(250, 250, 250, 0.92); max-width: 34em; margin-top: 16px; }
 
+/* Abertura com vídeo (princípios, revisão de 26/11/2026): a capa é a imagem;
+   o vídeo só é buscado depois da carga, sem som, com pausa, e não roda com
+   prefers-reduced-motion nem com economia de dados */
+.abertura-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.abertura-video.ativo { opacity: 1; }
+.abertura::before { z-index: 1; }
+.abertura-texto { z-index: 1; }
+.abertura-acao a { color: #fafafa; font-weight: 500; }
+.abertura-mov { margin-top: 16px; }
+.abertura-mov button { font: inherit; font-size: 13px; color: rgba(250,250,250,0.85); background: none; border: 1px solid rgba(250,250,250,0.5); border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+.abertura-mov button:focus-visible { outline: 2px solid #fafafa; outline-offset: 2px; }
+.caso h3 a { text-decoration: none; }
+.caso h3 a:hover { text-decoration: underline; }
+.caso-video { margin-top: 16px; background: #14211c; }
+.caso-video video { display: block; width: 100%; height: auto; }
+
 /* Hover discreto nos links do corpo */
 main a:hover, footer a:hover { color: #14382d; text-decoration-thickness: 2px; }
 
@@ -151,15 +167,15 @@ footer { margin-top: 96px; position: relative; }
 </style>
 </head>
 <body>
-<a class="pular" href="#capacidades">Pular para o conteúdo</a>
+<a class="pular" href="#repertorio">Pular para o conteúdo</a>
 <header>
   <a class="marca" href="/">
-    <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="0" cy="0" r="50"/><path d="M0,-50 A28,50 0 0,0 0,50"/><path d="M0,-50 L0,50"/><path d="M0,0 L34,-34"/><path d="M0,0 L48,0"/><path d="M0,0 L34,34"/></g><g fill="currentColor"><circle cx="34" cy="-34" r="6"/><circle cx="48" cy="0" r="8"/><circle cx="34" cy="34" r="6"/><circle cx="0" cy="0" r="9"/></g></svg>
+    <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-34,38 V-38 C-29,-12 -15,4 0,14 C15,4 29,-12 34,-38 V38" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="0" cy="31" r="7.5" fill="currentColor"/></svg>
     <span>MERIDIANO TECNOLOGIA</span>
   </a>
   <nav aria-label="Principal">
-    <a href="#capacidades">Capacidades</a>
     <a href="#repertorio">Repertório</a>
+    <a href="#capacidades">Capacidades</a>
     <a href="#metodo">Método</a>
     <a href="#contato">Contato</a>
   </nav>
@@ -167,13 +183,52 @@ footer { margin-top: 96px; position: relative; }
 <main>
   <section class="abertura">
     <picture>
-      <source type="image/avif" sizes="100vw" srcset="/assets/img/cenas/foz-sao-francisco_falsa-cor_600.avif 600w, /assets/img/cenas/foz-sao-francisco_falsa-cor_1000.avif 1000w, /assets/img/cenas/foz-sao-francisco_falsa-cor_1600.avif 1600w">
-      <img src="/assets/img/cenas/foz-sao-francisco_falsa-cor_1000.webp" sizes="100vw" srcset="/assets/img/cenas/foz-sao-francisco_falsa-cor_600.webp 600w, /assets/img/cenas/foz-sao-francisco_falsa-cor_1000.webp 1000w, /assets/img/cenas/foz-sao-francisco_falsa-cor_1600.webp 1600w" width="1600" height="1595" fetchpriority="high" alt="Composição Sentinel-2 em falsa cor infravermelha (bandas B8, B4 e B3) da foz do rio São Francisco: a vegetação aparece em vermelho, o rio desce escuro até o delta e o oceano ocupa metade da cena">
+      <img class="abertura-capa" src="/transecto/video/abertura-capa.jpg" sizes="100vw" srcset="/transecto/video/abertura-capa-800.jpg 800w, /transecto/video/abertura-capa.jpg 1280w" width="1280" height="720" fetchpriority="high" alt="Avenida de Belo Horizonte vista de dentro de um veículo, em um dos 339 pontos do Transecto BH">
     </picture>
+    <video class="abertura-video" muted loop playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1" data-src="/transecto/video/abertura.mp4"></video>
     <div class="abertura-texto">
       <div class="col">
         <h1>O território para além do que está no mapa: é o que acontece nele.</h1>
         <p>A Meridiano transforma dado em informação e conhecimento, do campo ao resultado.</p>
+        <p class="abertura-acao"><a href="/transecto/">Abrir o Transecto BH: 4,5 km medidos da rua e do satélite</a></p>
+        <p class="abertura-mov" hidden><button type="button" id="mov" aria-pressed="false">Pausar o vídeo</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="repertorio" id="repertorio">
+    <div class="col">
+      <h2>Repertório</h2>
+      <div class="item caso">
+        <h3><a href="/transecto/">Transecto BH: a rua e o satélite na mesma medida</a></h3>
+        <p>Ao longo de 4,5 km, o verde que se vê da rua acompanha o que o satélite mede (r = 0,78). Onde as duas leituras se afastam, os casos examinados apontam para geometria, e não para a resolução do sensor.</p>
+        <div class="caso-video">
+          <video controls preload="none" playsinline width="1280" height="720" poster="/transecto/video/transecto-indicadores-capa.jpg" aria-label="Vídeo de 38 segundos, sem som: o trajeto percorrido, com o mapa e as curvas de verde visível, NDVI e temperatura de superfície">
+            <source src="/transecto/video/transecto-indicadores.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="apoio"><a href="/transecto/">Peça interativa</a> · <a href="/notas/transecto-bh/">Nota técnica 1</a> · câmera 360°, GPS, Sentinel-2, Landsat · 26/11/2026</p>
+      </div>
+      <div class="item caso">
+        <h3><a href="/sensoriamento/">Quatro cenas, um pipeline</a></h3>
+        <p>72 imagens Sentinel-2, quatro geografias, o mesmo script.</p>
+      </div>
+    </div>
+    <div class="plena">
+      <picture>
+        <source type="image/avif" sizes="100vw" srcset="/assets/img/cenas/barragem-salinas_cor-verdadeira_600.avif 600w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1000.avif 1000w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1600.avif 1600w">
+        <img src="/assets/img/cenas/barragem-salinas_cor-verdadeira_1000.webp" sizes="100vw" srcset="/assets/img/cenas/barragem-salinas_cor-verdadeira_600.webp 600w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1000.webp 1000w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1600.webp 1600w" width="1600" height="1602" loading="lazy" alt="Composição Sentinel-2 em cor verdadeira (bandas B4, B3 e B2) da região da Barragem de Salinas, norte de Minas: o reservatório escuro no centro de um mosaico de pastagens, solo exposto e manchas de vegetação">
+      </picture>
+      <p class="ficha" aria-hidden="true">BARRAGEM DE SALINAS · COR VERDADEIRA B4 B3 B2 · SENTINEL-2</p>
+    </div>
+    <div class="col">
+      <div class="item">
+        <h3>Diagnóstico socioterritorial para processo participativo municipal</h3>
+        <p>Fluxo de trabalho reprodutível consolidando variáveis sociais e ambientais, com estimativa populacional documentada em premissas e limitações.</p>
+      </div>
+      <div class="item">
+        <h3>Coleta georreferenciada para pesquisa socioambiental</h3>
+        <p>Aplicativos nativos e progressivos com arquitetura offline e online, gestão amostral remota e fila de sincronização.</p>
       </div>
     </div>
   </section>
@@ -222,29 +277,6 @@ footer { margin-top: 96px; position: relative; }
     </div>
   </section>
 
-  <section class="repertorio" id="repertorio">
-    <div class="col">
-      <h2>Repertório</h2>
-    </div>
-    <div class="plena">
-      <picture>
-        <source type="image/avif" sizes="100vw" srcset="/assets/img/cenas/barragem-salinas_cor-verdadeira_600.avif 600w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1000.avif 1000w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1600.avif 1600w">
-        <img src="/assets/img/cenas/barragem-salinas_cor-verdadeira_1000.webp" sizes="100vw" srcset="/assets/img/cenas/barragem-salinas_cor-verdadeira_600.webp 600w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1000.webp 1000w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1600.webp 1600w" width="1600" height="1602" loading="lazy" alt="Composição Sentinel-2 em cor verdadeira (bandas B4, B3 e B2) da região da Barragem de Salinas, norte de Minas: o reservatório escuro no centro de um mosaico de pastagens, solo exposto e manchas de vegetação">
-      </picture>
-      <p class="ficha" aria-hidden="true">BARRAGEM DE SALINAS · COR VERDADEIRA B4 B3 B2 · SENTINEL-2</p>
-    </div>
-    <div class="col">
-      <div class="item">
-        <h3>Diagnóstico socioterritorial para processo participativo municipal</h3>
-        <p>Fluxo de trabalho reprodutível consolidando variáveis sociais e ambientais, com estimativa populacional documentada em premissas e limitações.</p>
-      </div>
-      <div class="item">
-        <h3>Coleta georreferenciada para pesquisa socioambiental</h3>
-        <p>Aplicativos nativos e progressivos com arquitetura offline e online, gestão amostral remota e fila de sincronização.</p>
-      </div>
-    </div>
-  </section>
-
   <section class="metodo" id="metodo">
     <div class="col">
       <h2>Método</h2>
@@ -286,8 +318,28 @@ footer { margin-top: 96px; position: relative; }
 <footer>
   <p class="coordenadas">19°55′S 43°56′W</p>
   <p>Meridiano Tecnologia · Belo Horizonte, MG · 2026</p>
-  <p><a href="https://wa.me/5531975097001">WhatsApp (31) 9 7509-7001</a> · <a href="mailto:hugo@meridianotecnologia.com.br">hugo@meridianotecnologia.com.br</a></p>
   <p><a href="/privacidade.html">Privacidade</a></p>
 </footer>
+<script>
+(function () {
+  var v = document.querySelector('.abertura-video'), b = document.getElementById('mov');
+  if (!v || !b || !v.play) return;
+  var c = navigator.connection || {};
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g/.test(c.effectiveType || '')) return;
+  var pausado = false, visivel = true;
+  function estado() { b.setAttribute('aria-pressed', String(pausado)); b.textContent = pausado ? 'Retomar o vídeo' : 'Pausar o vídeo'; }
+  function tocar() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  window.addEventListener('load', function () {
+    v.src = v.dataset.src;
+    v.addEventListener('playing', function () { v.classList.add('ativo'); b.parentNode.hidden = false; estado(); }, { once: true });
+    tocar();
+  });
+  b.addEventListener('click', function () { pausado = !pausado; if (pausado) v.pause(); else tocar(); estado(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else if (!pausado && visivel) tocar(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+    visivel = e[0].isIntersecting; if (!v.src) return; if (!visivel) v.pause(); else if (!pausado) tocar();
+  }, { threshold: 0.1 }).observe(v);
+})();
+</script>
 </body>
 </html>

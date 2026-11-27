@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transecto BH: a rua e o satélite na mesma medida · Meridiano Tecnologia</title>
+<meta name="description" content="Quatro quilômetros e meio de Belo Horizonte medidos de duas escalas: imagens 360° ao nível da rua e satélite. Onde elas concordam, onde divergem e por quê.">
+<meta property="og:title" content="Transecto BH: a rua e o satélite na mesma medida">
+<meta property="og:description" content="Quatro quilômetros e meio de Belo Horizonte medidos ao nível da rua e por satélite.">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+:root{
+  --fundo:#fafafa; --texto:#111816; --verde:#1B4D3E; --escuro:#14211c; --painel:#1b2b25;
+  --linha:#2c4038; --claro:#e8efeb; --suave:#9fb3aa;
+  --c-rua:#7ac96e; --c-ndvi:#d6e278; --c-copa:#5bbfb0; --c-lst:#f29a4a; --marca:#ff5a3c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.t-intro{max-width:1280px;margin:0 auto;padding:24px 24px 16px}
+.t-intro p.sobre{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--verde)}
+.t-intro h1{margin:0 0 16px;font-size:clamp(28px,4vw,44px);line-height:1.15;font-weight:700;color:var(--verde);max-width:22ch}
+.t-intro p.lead{margin:0;max-width:62ch;font-size:19px}
+
+.palco{background:var(--escuro);color:var(--claro);margin-top:24px}
+.palco-in{max-width:1280px;margin:0 auto;padding:24px}
+.grade{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+.visor{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0c1512;border-radius:8px;cursor:grab;touch-action:pan-y;user-select:none}
+.visor.arrastando{cursor:grabbing}
+.visor img,.visor canvas{position:absolute;bottom:0;left:0;height:135%;width:auto;max-width:none;pointer-events:none}
+.visor canvas{opacity:0;transition:opacity .25s;image-rendering:pixelated}
+.visor.maquina canvas{opacity:.62}
+.visor .etq{position:absolute;left:12px;bottom:12px;background:rgba(12,21,18,.78);padding:4px 10px;border-radius:4px;font-size:13px}
+.visor .dica{position:absolute;right:12px;bottom:12px;background:rgba(12,21,18,.6);padding:4px 10px;border-radius:4px;font-size:12px;color:var(--suave)}
+.lado{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mapa{position:relative;border-radius:8px;overflow:hidden;background:#0c1512;aspect-ratio:2048/1088}
+.mapa img,.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa svg{cursor:pointer;touch-action:none}
+.mapa .leg{pointer-events:none;position:absolute;left:8px;bottom:8px;background:rgba(12,21,18,.8);padding:3px 8px;border-radius:4px;font-size:12px}
+.botoes{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14px;color:var(--claro);background:var(--painel);border:1px solid var(--linha);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--suave)}
+button[aria-pressed="true"]{background:var(--claro);color:var(--escuro);border-color:var(--claro)}
+button:focus-visible{outline:2px solid var(--c-rua);outline-offset:2px}
+.leituras{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.leitura{background:var(--painel);border-radius:6px;padding:8px 12px}
+.leitura span{display:block;font-size:12px;color:var(--suave)}
+.leitura b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.controles{display:flex;align-items:center;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
+.controles .pos{margin-left:auto;font-size:14px;color:var(--suave);font-variant-numeric:tabular-nums}
+.grafico{background:var(--painel);border-radius:8px;padding:8px 12px 4px;cursor:crosshair;touch-action:none}
+.grafico svg{display:block;width:100%;height:auto}
+.grafico text{font:12px Inter,system-ui,sans-serif;fill:var(--suave)}
+.destaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.destaque{background:var(--painel);border:1px solid var(--linha);border-radius:8px;padding:12px 16px;text-align:left;font-size:15px;line-height:1.45;color:var(--claro)}
+.destaque b{display:block;font-size:16px;margin-bottom:4px}
+.destaque small{color:var(--suave)}
+
+.texto{max-width:680px;margin:0 auto;padding:32px 24px 8px}
+.texto h2{font-size:21px;font-weight:700;color:var(--verde);margin:32px 0 8px}
+.texto ul{padding-left:20px}
+.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1280px;margin:0 auto;padding:32px 24px 0}
+.numeros div{border-top:2px solid var(--verde);padding-top:8px}
+.numeros b{display:block;font-size:30px;line-height:1.2;color:var(--verde);font-variant-numeric:tabular-nums}
+.numeros span{font-size:14px}
+@media (max-width:900px){
+  .grade{grid-template-columns:1fr}.destaques{grid-template-columns:1fr}.numeros{grid-template-columns:1fr 1fr}.visor .dica{display:none}
+}
+@media (prefers-reduced-motion:reduce){.visor canvas{transition:none}}
+main{max-width:none;padding-inline:0;padding-bottom:0}
+header,footer{max-width:1280px}
+.t-intro h1{margin-top:0}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="/">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-34,38 V-38 C-29,-12 -15,4 0,14 C15,4 29,-12 34,-38 V38" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="0" cy="31" r="7.5" fill="currentColor"/></svg>
+    <span>MERIDIANO TECNOLOGIA</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="/trabalhos.html" aria-current="page">Trabalhos</a>
+    <a href="/metodo.html">Método</a>
+    <a href="/sobre.html">Sobre</a>
+  </nav>
+</header>
+
+<main>
+<section class="t-intro">
+  <p class="sobre">Transecto BH · 26 de novembro de 2026</p>
+  <h1>A rua e o satélite na mesma medida</h1>
+  <p class="lead">Percorremos 4,5 km de Belo Horizonte com uma câmera 360° e um GPS, e medimos o mesmo trajeto por satélite. Em cada trecho de 50 metros há duas leituras do território: a de quem passa e a de quem olha de cima. Elas concordam quase sempre. Onde divergem, o motivo aparece na imagem.</p>
+</section>
+
+<section class="palco" aria-label="Peça interativa">
+<div class="palco-in">
+  <div class="grade">
+    <div class="visor" id="visor" aria-label="Imagem ao nível da rua; arraste para olhar para os lados">
+      <img id="foto" alt="">
+      <canvas id="masc"></canvas>
+      <div class="etq" id="etq"></div>
+      <div class="dica">arraste para os lados</div>
+    </div>
+    <div class="lado">
+      <div class="mapa" title="Clique no trajeto ou arraste o marcador para ir a um ponto">
+        <img id="camada" alt="">
+        <svg id="svgmapa" viewBox="0 0 2048 1088" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="leg" id="leg"></div>
+      </div>
+      <div class="botoes" role="group" aria-label="Camada do mapa">
+        <button data-camada="ndvi_atual" aria-pressed="true">Vegetação (NDVI)</button>
+        <button data-camada="lst_atual" aria-pressed="false">Temperatura</button>
+        <button data-camada="altura_dossel" aria-pressed="false">Altura das árvores</button>
+      </div>
+      <div class="leituras">
+        <div class="leitura"><span>Verde visto da rua</span><b id="v-rua" style="color:var(--c-rua)"></b></div>
+        <div class="leitura"><span>NDVI do satélite (10 m)</span><b id="v-ndvi" style="color:var(--c-ndvi)"></b></div>
+        <div class="leitura"><span>Copa das árvores (1 m)</span><b id="v-copa" style="color:var(--c-copa)"></b></div>
+        <div class="leitura"><span>Temperatura de superfície</span><b id="v-lst" style="color:var(--c-lst)"></b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controles">
+    <button id="b-ant" aria-label="Imagem anterior">←</button>
+    <button id="b-play" aria-pressed="false">Percorrer</button>
+    <button id="b-prox" aria-label="Próxima imagem">→</button>
+    <button id="b-maq" aria-pressed="false">Como a máquina vê</button>
+    <span class="pos" id="pos"></span>
+  </div>
+  <div class="grafico" id="grafico" aria-label="Indicadores ao longo do trajeto; clique para ir a um ponto"></div>
+
+  <div class="destaques">
+    <button class="destaque" data-seg="14"><b>O corredor fresco</b>Entre 0,6 e 1,0 km a via é arborizada dos dois lados. As duas escalas concordam, e a superfície marca 29 °C. <small>Ir ao km 0,70</small></button>
+    <button class="destaque" data-seg="44"><b>A árvore que pesa mais para quem passa</b>Uma árvore junto à pista ocupa 41% do que se vê e cerca de um décimo da área medida de cima. <small>Ir ao km 2,20</small></button>
+    <button class="destaque" data-seg="62"><b>O parque que a rua não alcança</b>A 12 metros de um parque municipal o satélite registra verde. Sobre o viaduto, quem passa vê concreto e céu. <small>Ir ao km 3,10</small></button>
+  </div>
+</div>
+</section>
+
+<section class="numeros" aria-label="Números do estudo">
+  <div><b>4,54 km</b><span>percorridos, em 91 segmentos de 50 m</span></div>
+  <div><b>339</b><span>imagens 360° analisadas pixel a pixel</span></div>
+  <div><b>0,78</b><span>correlação entre o verde visto da rua e o NDVI</span></div>
+  <div><b>5,5 °C</b><span>entre o trecho mais quente e o mais fresco</span></div>
+</section>
+<p style="max-width:1280px;margin:16px auto 0;padding:0 24px;font-size:15px">Como cada número foi obtido: <a href="/notas/transecto-bh/">nota técnica</a>.</p>
+
+<section class="texto">
+  <h2>O que encontramos</h2>
+  <p>O verde medido nas imagens da rua acompanha o índice de vegetação do satélite na maior parte do trajeto (r = 0,78). Onde há mais verde, a temperatura de superfície é menor (r = −0,48): 29 °C no corredor arborizado, até 34,5 °C nos trechos sem árvores.</p>
+  <p>Em 18 dos 91 segmentos as duas leituras se afastam. Nos casos mais marcados, identificamos dois motivos. Perto de um parque, o satélite registra a vegetação vizinha, mas a via em si não tem copa: o dado oficial da prefeitura confirma o parque a 12 metros. No sentido oposto, uma única árvore junto à pista domina o campo de visão de quem passa, embora ocupe pouca área: um mapa de copa com pixel de 1 metro mostra a mesma área pequena que o satélite de 10 metros.</p>
+  <p>A diferença, portanto, não é de resolução. De cima mede-se a área que a vegetação ocupa; da rua, o quanto dela alcança quem está ali. São grandezas distintas, e a segunda só se mede de dentro.</p>
+
+  <h2>Fontes</h2>
+  <ul>
+    <li>Imagens: GoPro MAX 2, uma foto 360° a cada 2 segundos, 26/11/2026, das 13h37 às 13h55.</li>
+    <li>Trajeto: GPS da câmera; altitude e velocidade de um Garmin Instinct Solar (1 Hz, altímetro barométrico).</li>
+    <li>Vegetação: NDVI do Sentinel-2 (10 m), mediana de dezembro de 2025 a novembro de 2026.</li>
+    <li>Temperatura de superfície: Landsat 8 e 9, mesma janela.</li>
+    <li>Altura das árvores: Global Canopy Height, Meta e WRI (1 m).</li>
+    <li>Parques e praças: IDE-BHGEO, Prefeitura de Belo Horizonte.</li>
+  </ul>
+
+  <h2>Método</h2>
+  <p>De cada imagem foi usado o recorte do para-brisa. Um modelo de segmentação semântica classifica cada pixel (vegetação, céu, edificação, via e outros), e a fração de cada classe é ponderada pelo ângulo que ocupa no campo de visão. Os primeiros 500 metros do percurso foram excluídos para não expor o ponto de partida. O trajeto restante foi dividido em segmentos de 50 metros; os indicadores orbitais são a média dos pixels num entorno de 30 metros de cada segmento. Rostos e placas foram borrados por detecção automática, em duas passadas, e a parte inferior da carroceria dos veículos próximos foi borrada por inteiro.</p>
+
+  <h2>Limites</h2>
+  <ul>
+    <li>Uma passagem, em um dia e um horário. As correlações descrevem este trajeto, não a cidade.</li>
+    <li>A câmera estava dentro do veículo: os percentuais valem para a janela do para-brisa e servem para comparar trechos entre si.</li>
+    <li>A segmentação foi conferida visualmente em amostras, sem validação quantitativa.</li>
+    <li>O GPS é de uso comum, com erro de alguns metros; não é levantamento cadastral.</li>
+    <li>O mapa de altura das árvores usa imagens de anos anteriores a 2026.</li>
+  </ul>
+
+  <h2>Dados</h2>
+  <p><a href="/notas/transecto-bh/">Nota técnica completa</a> · <a href="dados/cruzamento_segmentos.csv">Tabela por segmento (CSV)</a> · <a href="dados/segmentos.geojson">Segmentos (GeoJSON)</a> · <a href="dados/indicadores_fotos.csv">Indicadores por imagem (CSV)</a></p>
+</section>
+</main>
+
+<footer>
+  <p>Meridiano Tecnologia · Belo Horizonte, MG · 2026</p>
+  <p><a href="https://wa.me/5531975097001">WhatsApp (31) 9 7509-7001</a> · <a href="mailto:hugo@meridianotecnologia.com.br">hugo@meridianotecnologia.com.br</a></p>
+  <p><a href="/privacidade.html">Privacidade</a></p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var D,i=0,tocando=null,desloc=0.5,maquina=false,mascCarregada=-1;
+var foto=$("foto"),visor=$("visor"),masc=$("masc"),ctx=masc.getContext("2d");
+var PAL={0:[128,64,128],1:[244,35,232],2:[90,90,90],3:[90,90,90],4:[90,90,90],5:[250,170,30],6:[250,170,30],7:[250,170,30],
+         8:[107,142,35],9:[152,251,152],10:[70,130,180],11:[220,20,60],12:[220,20,60],13:[0,0,142],14:[0,0,142],15:[0,0,142],16:[0,0,142],17:[0,0,142],18:[0,0,142]};
+var LEG={ndvi_atual:"NDVI · Sentinel-2 · 0 a 0,8",lst_atual:"Temperatura de superfície · Landsat · 28 a 44 °C",altura_dossel:"Altura das árvores · Meta/WRI · 0 a 20 m"};
+var SERIES=[["verde","Verde visto da rua","var(--c-rua)"],["ndvi","NDVI do satélite","var(--c-ndvi)"],["copa","Copa das árvores (1 m)","var(--c-copa)"],["lst","Temperatura de superfície","var(--c-lst)"]];
+var GW=window.innerWidth<700?520:1200,RH=58,GX=8,GT=18,cursor,pontos=[];
+function br(v,c){return v.toFixed(c).replace(".",",")}
+function mercY(lat){return Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))}
+function xy(lon,lat){var b=D.limites;return [(lon-b.oeste)/(b.leste-b.oeste)*2048,(mercY(b.norte)-mercY(lat))/(mercY(b.norte)-mercY(b.sul))*1088]}
+function svg(n,a){var e=document.createElementNS("http://www.w3.org/2000/svg",n);for(var k in a)e.setAttribute(k,a[k]);return e}
+
+function montarMapa(){
+  var s=$("svgmapa"),p=D.fotos.map(function(f){return xy(f.lon,f.lat).map(function(v){return v.toFixed(1)}).join(",")}).join(" ");
+  s.appendChild(svg("polyline",{points:p,fill:"none",stroke:"#14211c","stroke-width":9,"stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));
+  s.appendChild(svg("polyline",{points:p,fill:"none",stroke:"#ffffff","stroke-width":3,"stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));
+  s.appendChild(svg("circle",{id:"marca",r:26,fill:"#ff5a3c",stroke:"#fff","stroke-width":8}));
+}
+function montarGrafico(){
+  var h=SERIES.length*RH+GT,s=svg("svg",{viewBox:"0 0 "+GW+" "+h,role:"img"}),n=D.segs.length;
+  SERIES.forEach(function(S,k){
+    var v=D.segs.map(function(g){return g[S[0]]}),lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),y0=k*RH;
+    var pts=v.map(function(x,j){return (GX+(j+.5)/n*(GW-2*GX)).toFixed(1)+","+(y0+RH-8-(x-lo)/(hi-lo)*(RH-26)).toFixed(1)}).join(" ");
+    s.appendChild(svg("polyline",{points:pts,fill:"none",stroke:S[2],"stroke-width":2,"stroke-linejoin":"round"}));
+    var t=svg("text",{x:GX,y:y0+12});t.textContent=S[1];s.appendChild(t);
+    var c=svg("circle",{r:4.5,fill:S[2],stroke:"#fff","stroke-width":1.5});s.appendChild(c);pontos.push({c:c,lo:lo,hi:hi,y0:y0,k:S[0]});
+    if(k)s.appendChild(svg("line",{x1:GX,x2:GW-GX,y1:y0,y2:y0,stroke:"#2c4038","stroke-width":1}));
+  });
+  for(var km=0;km<=4;km++){var x=GX+km*1000/D.total*(GW-2*GX),t=svg("text",{x:x,y:h-4,"text-anchor":km?"middle":"start"});t.textContent=km+" km";s.appendChild(t)}
+  cursor=svg("line",{y1:0,y2:h-GT,stroke:"#fff","stroke-width":1.5});s.appendChild(cursor);
+  $("grafico").appendChild(s);
+  var arr=false;
+  function ir(ev){var r=s.getBoundingClientRect(),f=((ev.clientX-r.left)/r.width*GW-GX)/(GW-2*GX),d=Math.max(0,Math.min(1,f))*D.total,m=0,bd=1e9;
+    D.fotos.forEach(function(p,j){var e=Math.abs(p.d-d);if(e<bd){bd=e;m=j}});parar();mostrar(m)}
+  var g=$("grafico");
+  g.addEventListener("pointerdown",function(e){arr=true;g.setPointerCapture(e.pointerId);ir(e)});
+  g.addEventListener("pointermove",function(e){if(arr)ir(e)});
+  g.addEventListener("pointerup",function(){arr=false});
+}
+function interp(k,d){var n=D.segs.length,x=d/50-.5,j=Math.max(0,Math.min(n-2,Math.floor(x))),t=Math.max(0,Math.min(1,x-j));return D.segs[j][k]*(1-t)+D.segs[j+1][k]*t}
+function posicionar(){
+  var w=visor.clientHeight*1.35*1600/861,sobra=Math.max(0,w-visor.clientWidth),x=-sobra*desloc;
+  foto.style.transform=masc.style.transform="translateX("+x+"px)";
+}
+function carregarMasc(){
+  if(!maquina||mascCarregada===i)return;var alvo=i,im=new Image();
+  im.onload=function(){if(alvo!==i)return;masc.width=im.width;masc.height=im.height;ctx.drawImage(im,0,0);
+    var d=ctx.getImageData(0,0,im.width,im.height),a=d.data;
+    for(var p=0;p<a.length;p+=4){var c=PAL[a[p]]||[0,0,0];a[p]=c[0];a[p+1]=c[1];a[p+2]=c[2];a[p+3]=255}
+    ctx.putImageData(d,0,0);mascCarregada=alvo;posicionar()};
+  im.src="masc/"+D.fotos[i].f+".png";
+}
+function mostrar(j){
+  i=(j+D.fotos.length)%D.fotos.length;var f=D.fotos[i],g=D.segs[f.s];
+  foto.src="img/"+f.f+".jpg";foto.alt="Rua vista do veículo no km "+br(f.d/1000,2)+" do trajeto";
+  if(i+1<D.fotos.length){new Image().src="img/"+D.fotos[i+1].f+".jpg"}
+  var p=xy(f.lon,f.lat),m=$("marca");m.setAttribute("cx",p[0]);m.setAttribute("cy",p[1]);
+  var x=GX+f.d/D.total*(GW-2*GX);cursor.setAttribute("x1",x);cursor.setAttribute("x2",x);
+  pontos.forEach(function(q){var v=interp(q.k,f.d);q.c.setAttribute("cx",x);q.c.setAttribute("cy",q.y0+RH-8-(v-q.lo)/(q.hi-q.lo)*(RH-26))});
+  $("v-rua").textContent=Math.round(g.verde*100)+"%";$("v-ndvi").textContent=br(g.ndvi,2);
+  $("v-copa").textContent=Math.round(g.copa*100)+"%";$("v-lst").textContent=br(g.lst,1)+" °C";
+  $("etq").textContent="km "+br(f.d/1000,2)+" · "+f.h.slice(0,5)+" · "+Math.round(f.alt)+" m de altitude";
+  $("pos").textContent="imagem "+(i+1)+" de "+D.fotos.length;
+  carregarMasc();
+}
+function parar(){if(tocando){clearInterval(tocando);tocando=null;$("b-play").setAttribute("aria-pressed","false");$("b-play").textContent="Percorrer"}}
+function tocar(){if(tocando){parar();return}$("b-play").setAttribute("aria-pressed","true");$("b-play").textContent="Pausar";
+  tocando=setInterval(function(){if(i>=D.fotos.length-1){parar();return}mostrar(i+1)},320)}
+
+fetch("dados/transecto.json").then(function(r){return r.json()}).then(function(d){
+  D=d;D.total=d.fotos[d.fotos.length-1].d;
+  $("camada").src="camadas/ndvi_atual.jpg";$("leg").textContent=LEG.ndvi_atual;
+  montarMapa();montarGrafico();mostrar(0);
+  var sm=$("svgmapa"),PT=D.fotos.map(function(f){return xy(f.lon,f.lat)}),arrM=false;
+  function irMapa(e){var r=sm.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2048,y=(e.clientY-r.top)/r.height*1088,m=0,bd=1e18;
+    for(var k=0;k<PT.length;k++){var dx=PT[k][0]-x,dy=PT[k][1]-y,q=dx*dx+dy*dy;if(q<bd){bd=q;m=k}}
+    parar();if(m!==i)mostrar(m)}
+  sm.addEventListener("pointerdown",function(e){arrM=true;sm.setPointerCapture(e.pointerId);irMapa(e);e.preventDefault()});
+  sm.addEventListener("pointermove",function(e){if(arrM)irMapa(e)});
+  sm.addEventListener("pointerup",function(){arrM=false});sm.addEventListener("pointercancel",function(){arrM=false});
+  foto.addEventListener("load",posicionar);window.addEventListener("resize",posicionar);
+  $("b-ant").onclick=function(){parar();mostrar(i-1)};$("b-prox").onclick=function(){parar();mostrar(i+1)};$("b-play").onclick=tocar;
+  $("b-maq").onclick=function(){maquina=!maquina;this.setAttribute("aria-pressed",maquina);visor.classList.toggle("maquina",maquina);carregarMasc()};
+  document.querySelectorAll("[data-camada]").forEach(function(b){b.onclick=function(){
+    document.querySelectorAll("[data-camada]").forEach(function(o){o.setAttribute("aria-pressed",o===b)});
+    $("camada").src="camadas/"+b.dataset.camada+".jpg";$("leg").textContent=LEG[b.dataset.camada]}});
+  document.querySelectorAll(".destaque").forEach(function(b){b.onclick=function(){var s=+b.dataset.seg,j=0;
+    for(var k=0;k<D.fotos.length;k++){if(D.fotos[k].s===s){j=k;break}}parar();mostrar(j);visor.scrollIntoView({behavior:"smooth",block:"center"})}});
+  var x0=null,d0=0;
+  visor.addEventListener("pointerdown",function(e){x0=e.clientX;d0=desloc;visor.classList.add("arrastando");visor.setPointerCapture(e.pointerId)});
+  visor.addEventListener("pointermove",function(e){if(x0===null)return;var w=visor.clientHeight*1.35*1600/861,sobra=Math.max(1,w-visor.clientWidth);
+    desloc=Math.max(0,Math.min(1,d0-(e.clientX-x0)/sobra));posicionar()});
+  visor.addEventListener("pointerup",function(){x0=null;visor.classList.remove("arrastando")});
+  document.addEventListener("keydown",function(e){if(e.target.tagName==="BUTTON")return;
+    if(e.key==="ArrowRight"){parar();mostrar(i+1)}else if(e.key==="ArrowLeft"){parar();mostrar(i-1)}});
+});
+})();
+</script>
+</body>
+</html>
