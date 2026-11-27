@@ -74,7 +74,7 @@ def main():
     linhas = []
     for s in segs:
         linhas.append(
-            f'<tr><th scope="row"><a href="#t{s["s"]}">{s["s"]}</a></th><td>{br(s["km0"]/1000,2)}</td>'
+            f'<tr id="t{s["s"]}"><th scope="row"><a href="#t{s["s"]}">{s["s"]}</a></th><td>{br(s["km0"]/1000,2)}</td>'
             f'<td>{round(s["comp"][0]*100)}%</td><td>{round(s["comp"][1]*100)}%</td><td>{round(s["comp"][2]*100)}%</td>'
             f'<td>{br(s["ndvi"],2)}</td><td>{round(s["copa"]*100)}%</td><td>{br(s["lst"],1)}</td>'
             f'<td>{br(s["decl"],1)}</td><td class="l">{LEIT[s["grupo"]]}</td></tr>')

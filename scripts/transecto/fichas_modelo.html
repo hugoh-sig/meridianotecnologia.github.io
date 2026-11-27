@@ -311,7 +311,7 @@ Promise.all([fetch("../dados/fichas.json").then(function(r){return r.json()}),fe
   $("b-imp").onclick=function(){window.print()};
   document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft")mostrar(i-1);else if(e.key==="ArrowRight")mostrar(i+1)});
   window.addEventListener("hashchange",function(){doHash(true)});
-  if(!doHash(false))mostrar(44,true);
+  if(!doHash(true))mostrar(44,true);
 });
 })();
 </script>
