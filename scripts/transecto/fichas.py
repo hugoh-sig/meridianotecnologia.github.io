@@ -10,7 +10,7 @@ diferença de postos vêm das etapas anteriores. Aqui só se derivam a declivida
 
 Uso (na raiz do site):  python3 scripts/transecto/fichas.py
 """
-import csv, json, os
+import csv, json, math, os
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DADOS = os.path.join(RAIZ, "transecto", "dados")
@@ -21,6 +21,11 @@ CLASSES = ["verde", "ceu", "edificacao", "via", "calcada", "veiculos", "pessoas"
 
 def br(v, casas):
     return f"{v:.{casas}f}".replace(".", ",")
+
+
+def pct(v):
+    """Arredonda meio para cima, como o Math.round da página, para tabela e ficha baterem."""
+    return math.floor(v + 0.5)
 
 
 def postos(valores):
@@ -75,8 +80,8 @@ def main():
     for s in segs:
         linhas.append(
             f'<tr id="t{s["s"]}"><th scope="row"><a href="#t{s["s"]}">{s["s"]}</a></th><td>{br(s["km0"]/1000,2)}</td>'
-            f'<td>{round(s["comp"][0]*100)}%</td><td>{round(s["comp"][1]*100)}%</td><td>{round(s["comp"][2]*100)}%</td>'
-            f'<td>{br(s["ndvi"],2)}</td><td>{round(s["copa"]*100)}%</td><td>{br(s["lst"],1)}</td>'
+            f'<td>{pct(s["comp"][0]*100)}%</td><td>{pct(s["comp"][1]*100)}%</td><td>{pct(s["comp"][2]*100)}%</td>'
+            f'<td>{br(s["ndvi"],2)}</td><td>{pct(s["copa"]*100)}%</td><td>{br(s["lst"],1)}</td>'
             f'<td>{br(s["decl"],1)}</td><td class="l">{LEIT[s["grupo"]]}</td></tr>')
     modelo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fichas_modelo.html"), encoding="utf-8").read()
     assert "<!--LINHAS-->" in modelo
