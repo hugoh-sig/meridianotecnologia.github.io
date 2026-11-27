@@ -46,3 +46,10 @@ Gerado em 26/11/2026. Complementa a Nota técnica 1 (`/notas/transecto-bh/`).
 - As fotos originais não são distribuídas (rostos e placas). Os hashes permitem conferir que uma cópia é a mesma.
 - Os scripts foram escritos durante a análise e têm caminhos fixos da máquina de trabalho; não foram reexecutados do zero em ambiente limpo.
 - Os indicadores orbitais dependem do estado dos catálogos do Earth Engine na data da extração.
+
+## Fichas de trecho (27/11/2026)
+`fichas.py` lê `transecto/dados/segmentos.geojson` e gera `transecto/dados/fichas.json`,
+`transecto/dados/fichas.csv` e `transecto/fichas/index.html` (a partir de `fichas_modelo.html`).
+Não reprocessa imagens. Deriva apenas: declividade (diferença de altitude entre os trechos
+vizinhos, dividida pela distância entre eles) e postos (1 = maior valor) de verde visível,
+NDVI, cobertura de copa e temperatura de superfície. Só biblioteca padrão do Python.

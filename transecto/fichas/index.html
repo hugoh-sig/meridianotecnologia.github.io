@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fichas de trecho · Transecto BH · Meridiano Tecnologia</title>
+<meta name="description" content="Os 91 trechos de 50 metros do Transecto BH, um a um: a imagem da rua, a classificação do modelo e as medidas de satélite no mesmo lugar.">
+<meta property="og:title" content="Fichas de trecho · Transecto BH">
+<meta property="og:description" content="Os 91 trechos do Transecto BH, um a um: a rua, o modelo e o satélite no mesmo lugar.">
+<meta property="og:image" content="https://meridianotecnologia.com.br/assets/img/og.jpg">
+<meta property="og:url" content="https://meridianotecnologia.com.br/transecto/fichas/">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+:root{
+  --fundo:#fafafa; --texto:#111816; --verde:#1B4D3E; --escuro:#14211c; --painel:#1b2b25;
+  --linha:#2c4038; --claro:#e8efeb; --suave:#9fb3aa;
+  --c-rua:#7ac96e; --c-ndvi:#d6e278; --c-copa:#5bbfb0; --c-lst:#f29a4a; --marca:#ff5a3c;
+}
+*{box-sizing:border-box}
+main{max-width:none;padding-inline:0;padding-bottom:0}
+header,footer{max-width:1280px}
+.t-intro{max-width:1280px;margin:0 auto;padding:24px 24px 16px}
+.t-intro p.sobre{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--verde)}
+.t-intro p.sobre a{text-decoration:none}
+.t-intro h1{margin:0 0 16px;font-size:clamp(28px,4vw,44px);line-height:1.15;font-weight:700;color:var(--verde);max-width:22ch}
+.t-intro p.lead{margin:0;max-width:62ch;font-size:19px}
+
+.palco{background:var(--escuro);color:var(--claro);margin-top:24px}
+.palco-in{max-width:1280px;margin:0 auto;padding:24px}
+.palco p{margin:0}
+button{font:inherit;font-size:14px;color:var(--claro);background:var(--painel);border:1px solid var(--linha);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--suave)}
+button:focus-visible{outline:2px solid var(--c-rua);outline-offset:2px}
+
+.f-topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.f-id{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.f-topo h2{margin:2px 0 0;color:var(--claro);font-size:clamp(24px,3vw,34px);line-height:1.2;font-variant-numeric:tabular-nums}
+.f-leitura{margin-top:6px!important;font-size:16px}
+.f-leitura b{color:var(--c-rua)}
+.f-nav{display:flex;gap:8px;flex-wrap:wrap}
+
+.faixa-wrap{margin-top:20px}
+.faixa{display:flex;gap:1px;height:44px;align-items:stretch;touch-action:none;cursor:pointer}
+.faixa i{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;position:relative}
+.faixa i::before{content:"";display:block;height:24px;background:var(--c-rua);opacity:var(--v)}
+.faixa i[data-g="rua"]::after,.faixa i[data-g="sat"]::after{content:"";position:absolute;left:0;right:0;height:4px;background:var(--claro)}
+.faixa i[data-g="rua"]::after{top:2px}
+.faixa i[data-g="sat"]::after{bottom:2px}
+.faixa i.atual{outline:2px solid var(--marca);outline-offset:0;z-index:1}
+.faixa-leg{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:6px!important;font-size:12px;color:var(--suave)}
+
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.par figure{margin:0}
+.par .q{position:relative;aspect-ratio:1600/861;background:#0c1512;border-radius:8px;overflow:hidden}
+.par img,.par canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.par canvas{image-rendering:pixelated}
+.par figcaption{margin-top:6px;font-size:13px;color:var(--suave)}
+
+.comp{margin-top:20px}
+.comp .rot{font-size:13px;color:var(--suave)}
+.barra{display:flex;height:22px;border-radius:4px;overflow:hidden;margin-top:6px;background:#0c1512}
+.barra span{display:block;height:100%}
+.classes{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0;padding:0;font-size:13px}
+.classes li{display:flex;align-items:center;gap:6px}
+.classes i{width:12px;height:12px;border-radius:2px;flex:none}
+.classes b{font-variant-numeric:tabular-nums}
+
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:16px;margin-top:24px}
+.grupo h3{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+.grupo dl{margin:0}
+.m{padding:9px 0;border-top:1px solid var(--linha)}
+.m dt{font-size:13px;color:var(--suave)}
+.m dd{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.m dd b{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+.m dd small{font-size:12px;color:var(--suave);text-align:right}
+.trilho{position:relative;height:4px;border-radius:2px;background:var(--linha);margin-top:6px}
+.trilho i{position:absolute;top:-3px;width:4px;height:10px;border-radius:2px;margin-left:-2px;background:var(--claro)}
+.mapa{position:relative;border-radius:8px;overflow:hidden;background:#0c1512;aspect-ratio:2048/1088}
+.mapa img,.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa-leg{font-size:12px;color:var(--suave);margin-top:6px!important}
+.so-imp{display:none}
+
+.texto{max-width:680px;margin:0 auto;padding:32px 24px 8px}
+.texto h2{font-size:21px;font-weight:700;color:var(--verde);margin:32px 0 8px}
+.texto ul{padding-left:20px}
+.texto li{margin-top:8px}
+.tabela{max-width:1280px;margin:0 auto;padding:32px 24px 0}
+.tabela h2{font-size:21px;font-weight:700;color:var(--verde);margin:0 0 8px}
+.tabela .rolo{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 10px;text-align:right;border-bottom:1px solid #dfe5e1;white-space:nowrap}
+thead th{font-weight:600;color:var(--verde);border-bottom:2px solid var(--verde);vertical-align:bottom;white-space:normal}
+td.l,th.l{text-align:left}
+tbody th{font-weight:600}
+
+@media (max-width:1000px){.cols{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.par{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.faixa{height:40px}}
+@media print{
+  header nav,footer,.f-nav,.faixa-wrap,.t-intro,.texto,.tabela,.pular{display:none!important}
+  body{background:#fff}
+  .palco{background:#fff;color:#111816;margin:0}
+  .palco-in{padding:0}
+  .f-topo h2{color:#111816}.f-id,.m dt,.m dd small,.grupo h3,.par figcaption,.comp .rot,.mapa-leg{color:#444}
+  .f-leitura b{color:#1B4D3E}.m{border-color:#ccc}.trilho{background:#ccc}.trilho i{background:#111816}
+  .cols{grid-template-columns:repeat(3,1fr) 1.15fr;margin-top:10px;gap:12px}.par{grid-template-columns:1fr 1fr;max-width:215mm;margin-top:10px}
+  header{padding-top:0}.f-topo h2{font-size:22px}.comp{margin-top:10px}.barra{height:14px}
+  .m{padding:4px 0}.m dd b{font-size:15px}.trilho{margin-top:3px}.palco,.cols,.par{break-inside:avoid}
+  .so-imp{display:block;margin-top:10px!important;font-size:10px;color:#444}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4 landscape;margin:12mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="/">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-34,38 V-38 C-29,-12 -15,4 0,14 C15,4 29,-12 34,-38 V38" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="0" cy="31" r="7.5" fill="currentColor"/></svg>
+    <span>MERIDIANO TECNOLOGIA</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="/transecto/" aria-current="page">Transecto BH</a>
+    <a href="/notas/transecto-bh/">Nota técnica</a>
+    <a href="/sobre.html">Sobre</a>
+    <a href="/#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+<section class="t-intro">
+  <p class="sobre"><a href="/transecto/">Transecto BH</a> · Fichas de trecho</p>
+  <h1>Cada 50 metros, uma ficha</h1>
+  <p class="lead">Os 91 trechos do Transecto BH, um a um: o que a câmera registrou, como o modelo classificou a cena e o que o satélite mede no mesmo lugar. Cada ficha pode ser impressa ou citada pelo seu endereço.</p>
+</section>
+
+<section class="palco" id="ficha" aria-label="Ficha do trecho">
+<div class="palco-in">
+  <noscript><p>A ficha interativa precisa de JavaScript. Os mesmos números estão na tabela abaixo e nos arquivos para baixar.</p></noscript>
+  <div class="f-topo">
+    <div>
+      <p class="f-id" id="f-id">Trecho</p>
+      <h2 id="f-tit" aria-live="polite">&nbsp;</h2>
+      <p class="f-leitura" id="f-leitura"></p>
+    </div>
+    <div class="f-nav">
+      <button id="b-ant" aria-label="Trecho anterior">←</button>
+      <button id="b-prox" aria-label="Próximo trecho">→</button>
+      <button id="b-imp">Imprimir a ficha</button>
+    </div>
+  </div>
+
+  <div class="faixa-wrap">
+    <div class="faixa" id="faixa" role="img" aria-label="Os 91 trechos em sequência; toque para escolher um"></div>
+    <p class="faixa-leg"><span>Do km 0 ao km 4,5. Mais claro: mais verde visível.</span><span>Traço acima: rua mais verde que o satélite.</span><span>Traço abaixo: satélite mais verde que a rua.</span></p>
+  </div>
+
+  <div class="par">
+    <figure><div class="q"><img id="foto" alt=""></div><figcaption id="cap-foto">O que a câmera registrou</figcaption></figure>
+    <figure><div class="q"><canvas id="masc" role="img" aria-label="A mesma cena classificada pixel a pixel pelo modelo de segmentação"></canvas></div><figcaption>Como o modelo classificou a mesma imagem</figcaption></figure>
+  </div>
+
+  <div class="comp">
+    <p class="rot" id="comp-rot">Composição do campo de visão</p>
+    <div class="barra" id="barra" aria-hidden="true"></div>
+    <ul class="classes" id="classes"></ul>
+  </div>
+
+  <div class="cols">
+    <div class="grupo"><h3>Da rua</h3><dl id="g-rua"></dl></div>
+    <div class="grupo"><h3>De cima</h3><dl id="g-cima"></dl></div>
+    <div class="grupo"><h3>Do percurso</h3><dl id="g-perc"></dl></div>
+    <div>
+      <div class="mapa"><img src="../camadas/ndvi_atual.jpg" alt="" loading="lazy"><svg id="svgmapa" viewBox="0 0 2048 1088" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <p class="mapa-leg">Posição do trecho sobre o NDVI do Sentinel-2</p>
+    </div>
+  </div>
+  <p class="so-imp" id="so-imp"></p>
+</div>
+</section>
+
+<section class="tabela">
+  <h2>Todos os trechos</h2>
+  <p>Escolha um trecho pelo número para abrir a ficha.</p>
+  <div class="rolo">
+  <table>
+    <thead><tr><th scope="col">Trecho</th><th scope="col">km inicial</th><th scope="col">Verde visível</th><th scope="col">Céu visível</th><th scope="col">Edificação</th><th scope="col">NDVI</th><th scope="col">Copa (1 m)</th><th scope="col">Temperatura de superfície (°C)</th><th scope="col">Declividade (%)</th><th scope="col" class="l">Leitura</th></tr></thead>
+    <tbody>
+<tr><th scope="row"><a href="#t0">0</a></th><td>0,00</td><td>5%</td><td>38%</td><td>34%</td><td>0,04</td><td>0%</td><td>34,5</td><td>0,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t1">1</a></th><td>0,05</td><td>4%</td><td>36%</td><td>30%</td><td>0,02</td><td>0%</td><td>34,1</td><td>0,6</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t2">2</a></th><td>0,10</td><td>10%</td><td>33%</td><td>22%</td><td>0,02</td><td>12%</td><td>33,3</td><td>-0,7</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t3">3</a></th><td>0,15</td><td>15%</td><td>32%</td><td>30%</td><td>0,03</td><td>18%</td><td>32,6</td><td>-1,4</td><td class="l">Rua mais verde</td></tr>
+<tr><th scope="row"><a href="#t4">4</a></th><td>0,20</td><td>11%</td><td>46%</td><td>21%</td><td>0,07</td><td>8%</td><td>32,4</td><td>-0,6</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t5">5</a></th><td>0,25</td><td>4%</td><td>49%</td><td>23%</td><td>0,07</td><td>0%</td><td>32,5</td><td>-0,3</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t6">6</a></th><td>0,30</td><td>2%</td><td>48%</td><td>26%</td><td>0,04</td><td>1%</td><td>32,7</td><td>-0,1</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t7">7</a></th><td>0,35</td><td>5%</td><td>59%</td><td>15%</td><td>0,11</td><td>7%</td><td>32,8</td><td>0,7</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t8">8</a></th><td>0,40</td><td>10%</td><td>50%</td><td>24%</td><td>0,15</td><td>9%</td><td>32,9</td><td>1,6</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t9">9</a></th><td>0,45</td><td>29%</td><td>33%</td><td>16%</td><td>0,13</td><td>3%</td><td>32,7</td><td>1,3</td><td class="l">Rua mais verde</td></tr>
+<tr><th scope="row"><a href="#t10">10</a></th><td>0,50</td><td>11%</td><td>44%</td><td>26%</td><td>0,10</td><td>2%</td><td>31,8</td><td>1,4</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t11">11</a></th><td>0,55</td><td>16%</td><td>53%</td><td>13%</td><td>0,27</td><td>20%</td><td>31,2</td><td>3,8</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t12">12</a></th><td>0,60</td><td>41%</td><td>34%</td><td>8%</td><td>0,51</td><td>54%</td><td>30,4</td><td>4,1</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t13">13</a></th><td>0,65</td><td>69%</td><td>9%</td><td>8%</td><td>0,60</td><td>68%</td><td>29,7</td><td>2,6</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t14">14</a></th><td>0,70</td><td>55%</td><td>19%</td><td>7%</td><td>0,57</td><td>50%</td><td>29,3</td><td>1,4</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t15">15</a></th><td>0,75</td><td>57%</td><td>20%</td><td>7%</td><td>0,56</td><td>54%</td><td>29,0</td><td>-1,6</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t16">16</a></th><td>0,80</td><td>45%</td><td>33%</td><td>5%</td><td>0,57</td><td>57%</td><td>29,4</td><td>-3,0</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t17">17</a></th><td>0,85</td><td>42%</td><td>40%</td><td>4%</td><td>0,52</td><td>43%</td><td>29,7</td><td>-2,4</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t18">18</a></th><td>0,90</td><td>35%</td><td>48%</td><td>2%</td><td>0,45</td><td>21%</td><td>29,8</td><td>-1,9</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t19">19</a></th><td>0,95</td><td>34%</td><td>45%</td><td>2%</td><td>0,44</td><td>15%</td><td>29,9</td><td>-4,7</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t20">20</a></th><td>1,00</td><td>33%</td><td>45%</td><td>4%</td><td>0,39</td><td>17%</td><td>29,9</td><td>-4,3</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t21">21</a></th><td>1,05</td><td>26%</td><td>50%</td><td>6%</td><td>0,32</td><td>24%</td><td>30,3</td><td>-1,3</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t22">22</a></th><td>1,10</td><td>6%</td><td>62%</td><td>12%</td><td>0,20</td><td>18%</td><td>31,0</td><td>-3,1</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t23">23</a></th><td>1,15</td><td>3%</td><td>61%</td><td>14%</td><td>0,09</td><td>1%</td><td>31,5</td><td>-2,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t24">24</a></th><td>1,20</td><td>4%</td><td>54%</td><td>23%</td><td>0,05</td><td>3%</td><td>32,3</td><td>-1,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t25">25</a></th><td>1,25</td><td>7%</td><td>40%</td><td>35%</td><td>0,06</td><td>1%</td><td>33,0</td><td>-3,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t26">26</a></th><td>1,30</td><td>1%</td><td>43%</td><td>37%</td><td>0,04</td><td>0%</td><td>33,3</td><td>-5,5</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t27">27</a></th><td>1,35</td><td>2%</td><td>52%</td><td>20%</td><td>0,04</td><td>2%</td><td>33,7</td><td>-3,3</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t28">28</a></th><td>1,40</td><td>9%</td><td>47%</td><td>22%</td><td>0,08</td><td>5%</td><td>33,6</td><td>0,4</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t29">29</a></th><td>1,45</td><td>28%</td><td>21%</td><td>32%</td><td>0,16</td><td>13%</td><td>32,6</td><td>1,4</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t30">30</a></th><td>1,50</td><td>54%</td><td>9%</td><td>18%</td><td>0,21</td><td>19%</td><td>31,7</td><td>2,1</td><td class="l">Rua mais verde</td></tr>
+<tr><th scope="row"><a href="#t31">31</a></th><td>1,55</td><td>28%</td><td>24%</td><td>27%</td><td>0,17</td><td>16%</td><td>31,4</td><td>3,5</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t32">32</a></th><td>1,60</td><td>24%</td><td>24%</td><td>29%</td><td>0,14</td><td>7%</td><td>31,4</td><td>2,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t33">33</a></th><td>1,65</td><td>36%</td><td>10%</td><td>33%</td><td>0,24</td><td>13%</td><td>31,0</td><td>2,9</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t34">34</a></th><td>1,70</td><td>50%</td><td>13%</td><td>19%</td><td>0,28</td><td>20%</td><td>30,5</td><td>3,3</td><td class="l">Rua mais verde</td></tr>
+<tr><th scope="row"><a href="#t35">35</a></th><td>1,75</td><td>37%</td><td>21%</td><td>22%</td><td>0,23</td><td>13%</td><td>30,3</td><td>1,9</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t36">36</a></th><td>1,80</td><td>15%</td><td>33%</td><td>30%</td><td>0,14</td><td>1%</td><td>30,9</td><td>1,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t37">37</a></th><td>1,85</td><td>23%</td><td>37%</td><td>21%</td><td>0,20</td><td>4%</td><td>31,7</td><td>1,5</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t38">38</a></th><td>1,90</td><td>17%</td><td>37%</td><td>29%</td><td>0,25</td><td>10%</td><td>31,8</td><td>0,6</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t39">39</a></th><td>1,95</td><td>24%</td><td>41%</td><td>17%</td><td>0,28</td><td>10%</td><td>31,5</td><td>-0,9</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t40">40</a></th><td>2,00</td><td>44%</td><td>30%</td><td>7%</td><td>0,33</td><td>11%</td><td>31,5</td><td>-4,6</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t41">41</a></th><td>2,05</td><td>15%</td><td>44%</td><td>19%</td><td>0,30</td><td>9%</td><td>31,7</td><td>-3,3</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t42">42</a></th><td>2,10</td><td>40%</td><td>14%</td><td>23%</td><td>0,21</td><td>4%</td><td>32,3</td><td>-2,4</td><td class="l">Rua mais verde</td></tr>
+<tr><th scope="row"><a href="#t43">43</a></th><td>2,15</td><td>23%</td><td>34%</td><td>21%</td><td>0,17</td><td>5%</td><td>33,3</td><td>-2,7</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t44">44</a></th><td>2,20</td><td>41%</td><td>24%</td><td>14%</td><td>0,13</td><td>10%</td><td>33,6</td><td>0,2</td><td class="l">Rua mais verde</td></tr>
+<tr><th scope="row"><a href="#t45">45</a></th><td>2,25</td><td>23%</td><td>28%</td><td>26%</td><td>0,16</td><td>11%</td><td>32,6</td><td>0,6</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t46">46</a></th><td>2,30</td><td>19%</td><td>21%</td><td>39%</td><td>0,13</td><td>4%</td><td>31,0</td><td>1,1</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t47">47</a></th><td>2,35</td><td>13%</td><td>23%</td><td>37%</td><td>0,10</td><td>0%</td><td>29,9</td><td>2,4</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t48">48</a></th><td>2,40</td><td>18%</td><td>23%</td><td>32%</td><td>0,13</td><td>0%</td><td>29,4</td><td>5,2</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t49">49</a></th><td>2,45</td><td>22%</td><td>15%</td><td>40%</td><td>0,18</td><td>4%</td><td>29,5</td><td>7,2</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t50">50</a></th><td>2,50</td><td>35%</td><td>13%</td><td>28%</td><td>0,24</td><td>5%</td><td>30,0</td><td>4,3</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t51">51</a></th><td>2,55</td><td>15%</td><td>34%</td><td>25%</td><td>0,22</td><td>7%</td><td>30,2</td><td>1,0</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t52">52</a></th><td>2,60</td><td>29%</td><td>20%</td><td>30%</td><td>0,19</td><td>8%</td><td>30,0</td><td>0,0</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t53">53</a></th><td>2,65</td><td>35%</td><td>7%</td><td>41%</td><td>0,20</td><td>5%</td><td>29,4</td><td>-0,3</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t54">54</a></th><td>2,70</td><td>30%</td><td>18%</td><td>33%</td><td>0,18</td><td>3%</td><td>29,1</td><td>-0,9</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t55">55</a></th><td>2,75</td><td>36%</td><td>13%</td><td>33%</td><td>0,27</td><td>3%</td><td>29,3</td><td>-4,7</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t56">56</a></th><td>2,80</td><td>38%</td><td>8%</td><td>31%</td><td>0,34</td><td>5%</td><td>29,4</td><td>-4,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t57">57</a></th><td>2,85</td><td>33%</td><td>15%</td><td>28%</td><td>0,26</td><td>11%</td><td>29,3</td><td>-1,1</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t58">58</a></th><td>2,90</td><td>20%</td><td>17%</td><td>43%</td><td>0,23</td><td>11%</td><td>29,5</td><td>-2,6</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t59">59</a></th><td>2,95</td><td>39%</td><td>3%</td><td>42%</td><td>0,24</td><td>17%</td><td>30,0</td><td>-7,1</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t60">60</a></th><td>3,00</td><td>32%</td><td>19%</td><td>22%</td><td>0,26</td><td>14%</td><td>30,1</td><td>-5,2</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t61">61</a></th><td>3,05</td><td>22%</td><td>38%</td><td>20%</td><td>0,31</td><td>25%</td><td>29,8</td><td>0,0</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t62">62</a></th><td>3,10</td><td>15%</td><td>34%</td><td>38%</td><td>0,35</td><td>29%</td><td>29,5</td><td>1,2</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t63">63</a></th><td>3,15</td><td>15%</td><td>47%</td><td>23%</td><td>0,35</td><td>21%</td><td>29,9</td><td>1,6</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t64">64</a></th><td>3,20</td><td>5%</td><td>59%</td><td>9%</td><td>0,21</td><td>4%</td><td>31,4</td><td>1,5</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t65">65</a></th><td>3,25</td><td>2%</td><td>60%</td><td>18%</td><td>0,09</td><td>7%</td><td>33,1</td><td>0,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t66">66</a></th><td>3,30</td><td>6%</td><td>61%</td><td>19%</td><td>0,08</td><td>11%</td><td>33,9</td><td>0,1</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t67">67</a></th><td>3,35</td><td>3%</td><td>50%</td><td>32%</td><td>0,10</td><td>6%</td><td>34,0</td><td>-1,9</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t68">68</a></th><td>3,40</td><td>3%</td><td>53%</td><td>27%</td><td>0,15</td><td>0%</td><td>33,5</td><td>-2,9</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t69">69</a></th><td>3,45</td><td>10%</td><td>47%</td><td>25%</td><td>0,21</td><td>2%</td><td>32,1</td><td>-0,2</td><td class="l">Satélite mais verde</td></tr>
+<tr><th scope="row"><a href="#t70">70</a></th><td>3,50</td><td>40%</td><td>25%</td><td>15%</td><td>0,24</td><td>9%</td><td>30,9</td><td>3,9</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t71">71</a></th><td>3,55</td><td>41%</td><td>30%</td><td>10%</td><td>0,30</td><td>13%</td><td>30,3</td><td>8,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t72">72</a></th><td>3,60</td><td>42%</td><td>23%</td><td>15%</td><td>0,33</td><td>16%</td><td>30,1</td><td>11,5</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t73">73</a></th><td>3,65</td><td>49%</td><td>14%</td><td>18%</td><td>0,37</td><td>15%</td><td>30,3</td><td>9,4</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t74">74</a></th><td>3,70</td><td>36%</td><td>23%</td><td>18%</td><td>0,31</td><td>10%</td><td>30,6</td><td>5,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t75">75</a></th><td>3,75</td><td>34%</td><td>31%</td><td>14%</td><td>0,32</td><td>25%</td><td>30,8</td><td>4,2</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t76">76</a></th><td>3,80</td><td>46%</td><td>22%</td><td>12%</td><td>0,34</td><td>31%</td><td>31,0</td><td>4,0</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t77">77</a></th><td>3,85</td><td>40%</td><td>24%</td><td>18%</td><td>0,30</td><td>26%</td><td>31,3</td><td>4,5</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t78">78</a></th><td>3,90</td><td>37%</td><td>25%</td><td>20%</td><td>0,34</td><td>18%</td><td>31,7</td><td>3,4</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t79">79</a></th><td>3,95</td><td>44%</td><td>29%</td><td>11%</td><td>0,35</td><td>11%</td><td>31,9</td><td>-2,1</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t80">80</a></th><td>4,00</td><td>39%</td><td>25%</td><td>19%</td><td>0,27</td><td>5%</td><td>32,1</td><td>-4,5</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t81">81</a></th><td>4,05</td><td>45%</td><td>20%</td><td>17%</td><td>0,31</td><td>8%</td><td>32,2</td><td>-8,5</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t82">82</a></th><td>4,10</td><td>38%</td><td>25%</td><td>18%</td><td>0,33</td><td>15%</td><td>32,4</td><td>-9,0</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t83">83</a></th><td>4,15</td><td>37%</td><td>29%</td><td>14%</td><td>0,32</td><td>14%</td><td>32,4</td><td>-1,7</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t84">84</a></th><td>4,20</td><td>53%</td><td>15%</td><td>16%</td><td>0,35</td><td>14%</td><td>32,2</td><td>-1,3</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t85">85</a></th><td>4,25</td><td>35%</td><td>27%</td><td>21%</td><td>0,28</td><td>13%</td><td>31,8</td><td>-2,9</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t86">86</a></th><td>4,30</td><td>29%</td><td>30%</td><td>23%</td><td>0,19</td><td>8%</td><td>31,2</td><td>-1,9</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t87">87</a></th><td>4,35</td><td>8%</td><td>34%</td><td>41%</td><td>0,12</td><td>3%</td><td>30,6</td><td>1,2</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t88">88</a></th><td>4,40</td><td>0%</td><td>32%</td><td>46%</td><td>0,05</td><td>0%</td><td>30,4</td><td>5,8</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t89">89</a></th><td>4,45</td><td>10%</td><td>33%</td><td>38%</td><td>0,10</td><td>0%</td><td>30,5</td><td>3,7</td><td class="l">Concordante</td></tr>
+<tr><th scope="row"><a href="#t90">90</a></th><td>4,50</td><td>32%</td><td>28%</td><td>19%</td><td>0,19</td><td>7%</td><td>30,7</td><td>-0,4</td><td class="l">Concordante</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="texto">
+  <h2>O que cada medida é</h2>
+  <ul>
+    <li><strong>Verde visível.</strong> Fração do campo de visão ocupada por vegetação, na linha do <i>Green View Index</i> (Yang et al., 2009; Li et al., 2015). Aqui, medida no recorte do para-brisa, com cada pixel ponderado pelo ângulo que ocupa, e tomada como média das imagens do trecho.</li>
+    <li><strong>Céu visível, edificação e demais classes.</strong> Mesma regra, com as classes do conjunto Cityscapes (Cordts et al., 2016) agrupadas em oito. Céu visível não é o fator de visão do céu, que exige o hemisfério inteiro.</li>
+    <li><strong>NDVI.</strong> Sentinel-2, 10 m, mediana de dezembro de 2025 a novembro de 2026, média num entorno de 30 m do trecho.</li>
+    <li><strong>Cobertura de copa e altura do dossel.</strong> Mapa de altura de dossel da Meta e do WRI, 1 m (Tolan et al., 2024). Cobertura é a fração de pixels com 3 m ou mais; altura é a média de todos os pixels do entorno, com e sem árvore.</li>
+    <li><strong>Temperatura de superfície.</strong> Landsat 8 e 9, mediana da mesma janela. É a temperatura do que o satélite enxerga (asfalto, telhado, copa), não a do ar.</li>
+    <li><strong>Declividade.</strong> Diferença de altitude entre os trechos vizinhos, pelo altímetro barométrico do relógio, dividida pela distância. Positiva quando o percurso sobe.</li>
+    <li><strong>Leitura.</strong> Diferença entre a posição do trecho na ordem do verde visível e na ordem do NDVI, dividida por 91: o termo <i>d</i> da correlação de Spearman (1904). Por convenção deste estudo, a partir de 0,25 em módulo o trecho é tratado como discordante.</li>
+  </ul>
+
+  <h2>Limites</h2>
+  <ul>
+    <li>Uma passagem, em um dia e um horário. As posições comparam trechos deste percurso entre si, não com o resto da cidade.</li>
+    <li>A câmera estava dentro do veículo: os percentuais valem para a janela do para-brisa.</li>
+    <li>Há trechos com uma única imagem útil; neles a composição é a dessa imagem. O número de imagens está em cada ficha.</li>
+    <li>A imagem mostrada é a de referência do trecho; os percentuais são a média de todas as imagens dele, e por isso podem diferir do que a máscara mostra.</li>
+    <li>A segmentação foi conferida visualmente em amostras, sem validação quantitativa.</li>
+    <li>O altímetro barométrico tem resolução de 0,2 m; em 100 m isso corresponde a 0,2 ponto percentual de declividade.</li>
+  </ul>
+
+  <h2>Dados</h2>
+  <p><a href="../dados/fichas.csv">Fichas dos 91 trechos (CSV)</a> · <a href="../dados/segmentos.geojson">Segmentos (GeoJSON)</a> · <a href="/notas/transecto-bh/">Nota técnica, com método e referências</a> · <a href="/transecto/">Peça interativa</a></p>
+</section>
+</main>
+
+<footer>
+  <p>Meridiano Tecnologia · Belo Horizonte, MG · 2026</p>
+  <p><a href="https://wa.me/5531975097001">WhatsApp (31) 9 7509-7001</a> · <a href="mailto:hugo@meridianotecnologia.com.br">hugo@meridianotecnologia.com.br</a></p>
+  <p><a href="/privacidade.html">Privacidade</a></p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var F,T,i=0,N=0,EXT={};
+var CL=[["Vegetação",[107,142,35]],["Céu",[70,130,180]],["Edificação",[90,90,90]],["Via",[128,64,128]],["Calçada",[244,35,232]],["Veículos",[0,0,142]],["Pessoas",[220,20,60]],["Mobiliário urbano",[250,170,30]]];
+var PAL={0:[128,64,128],1:[244,35,232],2:[90,90,90],3:[90,90,90],4:[90,90,90],5:[250,170,30],6:[250,170,30],7:[250,170,30],
+         8:[107,142,35],9:[107,142,35],10:[70,130,180],11:[220,20,60],12:[220,20,60],13:[0,0,142],14:[0,0,142],15:[0,0,142],16:[0,0,142],17:[0,0,142],18:[0,0,142]};
+var masc=$("masc"),ctx=masc.getContext("2d");
+function br(v,c){return v.toFixed(c).replace(".",",")}
+function sinal(v,c){return (v<0?"−":"+")+br(Math.abs(v),c)}
+function pc(v){return Math.round(v*100)+"%"}
+function mercY(lat){return Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))}
+function xy(lon,lat){var b=T.limites;return [(lon-b.oeste)/(b.leste-b.oeste)*2048,(mercY(b.norte)-mercY(lat))/(mercY(b.norte)-mercY(b.sul))*1088]}
+function svg(n,a){var e=document.createElementNS("http://www.w3.org/2000/svg",n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function ext(k,f){var v=F.segs.map(f);EXT[k]=[Math.min.apply(null,v),Math.max.apply(null,v)]}
+function linha(dl,nome,valor,nota,k,v){
+  var d=document.createElement("div");d.className="m";
+  var h="<dt>"+nome+"</dt><dd><b>"+valor+"</b>"+(nota?"<small>"+nota+"</small>":"")+"</dd>";
+  if(k){var e=EXT[k];h+='<div class="trilho" aria-hidden="true"><i style="left:'+((v-e[0])/(e[1]-e[0])*100).toFixed(1)+'%"></i></div>'}
+  d.innerHTML=h;dl.appendChild(d);
+}
+function pintar(nome){
+  var im=new Image(),alvo=i;
+  im.onload=function(){if(alvo!==i)return;masc.width=im.width;masc.height=im.height;ctx.drawImage(im,0,0);
+    var d=ctx.getImageData(0,0,im.width,im.height),a=d.data;
+    for(var p=0;p<a.length;p+=4){var c=PAL[a[p]]||[0,0,0];a[p]=c[0];a[p+1]=c[1];a[p+2]=c[2];a[p+3]=255}
+    ctx.putImageData(d,0,0)};
+  im.src="../masc/"+nome+".png";
+}
+function mostrar(j,semHash){
+  i=Math.max(0,Math.min(N-1,j));var s=F.segs[i];
+  $("f-id").textContent="Trecho "+s.s+" · Transecto BH · 26/11/2026";
+  $("f-tit").textContent="km "+br(s.km0/1000,2)+" a "+br((s.km0+50)/1000,2);
+  var L={igual:"Rua e satélite <b>concordam</b> neste trecho",rua:"A <b>rua é mais verde</b> do que o satélite registra",sat:"O <b>satélite registra mais verde</b> do que se vê da rua"};
+  $("f-leitura").innerHTML=L[s.grupo]+" (diferença de postos "+sinal(s.D,2)+").";
+  $("foto").src="../img/"+s.foto+".jpg";
+  $("foto").alt="Rua vista do veículo no trecho "+s.s+", km "+br(s.km0/1000,2)+" do trajeto";
+  pintar(s.foto);
+  $("comp-rot").textContent="Composição do campo de visão, média de "+s.n+(s.n===1?" imagem":" imagens")+" do trecho";
+  var b=$("barra"),u=$("classes");b.innerHTML="";u.innerHTML="";
+  CL.forEach(function(c,k){var cor="rgb("+c[1].join(",")+")";
+    var sp=document.createElement("span");sp.style.width=(s.comp[k]*100).toFixed(2)+"%";sp.style.background=cor;b.appendChild(sp);
+    var li=document.createElement("li");li.innerHTML='<i style="background:'+cor+'"></i>'+c[0]+" <b>"+pc(s.comp[k])+"</b>";u.appendChild(li)});
+  var g=$("g-rua");g.innerHTML="";
+  linha(g,"Verde visível",pc(s.comp[0]),s.p_verde+"º mais verde de "+N,"verde",s.comp[0]);
+  linha(g,"Céu visível",pc(s.comp[1]),"","ceu",s.comp[1]);
+  linha(g,"Edificação",pc(s.comp[2]),"","edif",s.comp[2]);
+  g=$("g-cima");g.innerHTML="";
+  linha(g,"NDVI · Sentinel-2, 10 m",br(s.ndvi,2),s.p_ndvi+"º de "+N,"ndvi",s.ndvi);
+  linha(g,"Cobertura de copa · 1 m",pc(s.copa),"altura média "+br(s.hdossel,1)+" m","copa",s.copa);
+  linha(g,"Temperatura de superfície · Landsat",br(s.lst,1)+" °C",s.p_lst+"º mais quente de "+N,"lst",s.lst);
+  g=$("g-perc");g.innerHTML="";
+  linha(g,"Altitude",br(s.alt,0)+" m","");
+  linha(g,"Declividade",sinal(s.decl,1)+"%",Math.abs(s.decl)<0.5?"plano":s.decl>0?"subida":"descida");
+  linha(g,"Parque municipal mais próximo",s.dparque>=1000?br(s.dparque/1000,1)+" km":s.dparque+" m","praça a "+(s.dpraca>=1000?br(s.dpraca/1000,1)+" km":s.dpraca+" m"));
+  var f=$("faixa").children;for(var k=0;k<f.length;k++)f[k].classList.toggle("atual",k===i);
+  var p=T.fotos.filter(function(q){return q.s===s.s}).map(function(q){return xy(q.lon,q.lat)});
+  var cx=0,cy=0;p.forEach(function(q){cx+=q[0];cy+=q[1]});
+  var m=$("marca");m.setAttribute("cx",cx/p.length);m.setAttribute("cy",cy/p.length);
+  $("so-imp").textContent="meridianotecnologia.com.br/transecto/fichas/#t"+s.s+" · Fontes, método e limites: meridianotecnologia.com.br/notas/transecto-bh/ · Uma passagem, em 26/11/2026, com a câmera dentro do veículo.";
+  document.title="Trecho "+s.s+" · Fichas · Transecto BH · Meridiano Tecnologia";
+  if(!semHash&&history.replaceState)history.replaceState(null,"","#t"+s.s);
+}
+function doHash(rolar){var m=/^#t(\d+)$/.exec(location.hash);if(!m)return false;mostrar(+m[1],true);if(rolar)$("ficha").scrollIntoView();return true}
+
+Promise.all([fetch("../dados/fichas.json").then(function(r){return r.json()}),fetch("../dados/transecto.json").then(function(r){return r.json()})]).then(function(r){
+  F=r[0];T=r[1];N=F.segs.length;
+  ext("verde",function(s){return s.comp[0]});ext("ceu",function(s){return s.comp[1]});ext("edif",function(s){return s.comp[2]});
+  ext("ndvi",function(s){return s.ndvi});ext("copa",function(s){return s.copa});ext("lst",function(s){return s.lst});
+  var fx=$("faixa"),mx=EXT.verde[1];
+  F.segs.forEach(function(s){var c=document.createElement("i");c.style.setProperty("--v",(0.12+0.88*s.comp[0]/mx).toFixed(2));c.dataset.g=s.grupo;fx.appendChild(c)});
+  var arr=false;
+  function ir(e){var q=fx.getBoundingClientRect();mostrar(Math.floor((e.clientX-q.left)/q.width*N))}
+  fx.addEventListener("pointerdown",function(e){arr=true;fx.setPointerCapture(e.pointerId);ir(e);e.preventDefault()});
+  fx.addEventListener("pointermove",function(e){if(arr)ir(e)});
+  fx.addEventListener("pointerup",function(){arr=false});fx.addEventListener("pointercancel",function(){arr=false});
+  var sm=$("svgmapa"),pts=T.fotos.map(function(q){return xy(q.lon,q.lat).map(function(v){return v.toFixed(1)}).join(",")}).join(" ");
+  sm.appendChild(svg("polyline",{points:pts,fill:"none",stroke:"#14211c","stroke-width":9,"stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));
+  sm.appendChild(svg("polyline",{points:pts,fill:"none",stroke:"#ffffff","stroke-width":3,"stroke-linejoin":"round","vector-effect":"non-scaling-stroke"}));
+  sm.appendChild(svg("circle",{id:"marca",r:30,fill:"#ff5a3c",stroke:"#fff","stroke-width":8}));
+  $("b-ant").onclick=function(){mostrar(i-1)};$("b-prox").onclick=function(){mostrar(i+1)};
+  $("b-imp").onclick=function(){window.print()};
+  document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft")mostrar(i-1);else if(e.key==="ArrowRight")mostrar(i+1)});
+  window.addEventListener("hashchange",function(){doHash(true)});
+  if(!doHash(false))mostrar(44,true);
+});
+})();
+</script>
+</body>
+</html>
