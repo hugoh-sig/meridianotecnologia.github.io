@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meridiano Tecnologia</title>
-<meta name="description" content="A Meridiano transforma dado em informação e conhecimento, do campo ao resultado. Sensoriamento remoto, diagnóstico socioterritorial, coleta em campo e infraestrutura de dado.">
-<meta property="og:title" content="Meridiano Tecnologia">
-<meta property="og:description" content="A Meridiano transforma dado em informação e conhecimento, do campo ao resultado.">
-<meta property="og:image" content="https://meridianotecnologia.com.br/assets/img/og.png">
+<title>Transecto: a rua e o satélite na mesma medida · Meridiano Tecnologia</title>
+<meta name="description" content="O Transecto mede um trajeto duas vezes: da rua, com câmera 360° e GPS, e de cima, por satélite. Primeira edição: 4,5 km de Belo Horizonte, publicada com fonte, método e limites.">
+<meta property="og:title" content="Transecto: a rua e o satélite na mesma medida">
+<meta property="og:description" content="O Transecto mede um trajeto duas vezes: da rua, com câmera 360° e GPS, e de cima, por satélite.">
+<meta property="og:image" content="https://meridianotecnologia.com.br/assets/img/og.jpg">
 <meta property="og:url" content="https://meridianotecnologia.com.br/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Meridiano Tecnologia">
-<meta name="twitter:description" content="A Meridiano transforma dado em informação e conhecimento, do campo ao resultado.">
-<meta name="twitter:image" content="https://meridianotecnologia.com.br/assets/img/og.png">
+<meta name="twitter:title" content="Transecto: a rua e o satélite na mesma medida">
+<meta name="twitter:description" content="O Transecto mede um trajeto duas vezes: da rua, com câmera 360° e GPS, e de cima, por satélite.">
+<meta name="twitter:image" content="https://meridianotecnologia.com.br/assets/img/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -64,38 +64,30 @@ header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .abertura-mov { margin-top: 16px; }
 .abertura-mov button { font: inherit; font-size: 13px; color: rgba(250,250,250,0.85); background: none; border: 1px solid rgba(250,250,250,0.5); border-radius: 4px; padding: 4px 12px; cursor: pointer; }
 .abertura-mov button:focus-visible { outline: 2px solid #fafafa; outline-offset: 2px; }
-.caso h3 a { text-decoration: none; }
-.caso h3 a:hover { text-decoration: underline; }
-.caso-video { margin-top: 16px; background: #14211c; }
+.caso-video { background: #14211c; }
 .caso-video video { display: block; width: 100%; height: auto; }
 
 /* Hover discreto nos links do corpo */
 main a:hover, footer a:hover { color: #14382d; text-decoration-thickness: 2px; }
 
-/* Capacidades: coluna estreita, sensoriamento em corpo maior */
-.capacidades { margin-top: 96px; }
-.capacidades ul { list-style: none; }
-.capacidades li { margin-top: 48px; }
-.capacidades h3 { color: #1B4D3E; font-size: 18px; line-height: 1.35; }
-.capacidades p { margin-top: 8px; }
-.capacidades li.principal h3 { font-size: 23px; }
-.capacidades li.principal p { font-size: 19px; }
-
-/* Imagens plenas: toda imagem de cena ocupa 100vw; ficha mínima da cena
-   sobreposta na margem inferior esquerda (aria-hidden: duplica o alt) */
-html { overflow-x: clip; overflow-y: auto; }
-.plena { position: relative; }
-.plena img { display: block; width: 100%; height: auto; }
-.plena-solo { margin-top: 120px; }
-.repertorio .plena, .metodo .plena { margin-top: 32px; }
-.ficha {
-  display: none;
-  position: absolute; left: 24px; bottom: 14px; margin: 0;
-  font-size: 12px; line-height: 1.4; letter-spacing: 0.18em;
-  color: rgba(250, 250, 250, 0.6);
-  text-shadow: 0 1px 4px rgba(17, 24, 22, 0.45);
-}
-.ficha-escura { color: rgba(17, 24, 22, 0.6); text-shadow: none; }
+/* Seções do produto: coluna estreita, sem cartão */
+.secao { margin-top: 96px; }
+.secao h2 { margin-top: 0; }
+.secao ul { padding-left: 20px; }
+.secao li { margin-top: 12px; }
+.achado { margin-top: 96px; }
+.achado h2 { margin-top: 0; }
+.caso-video { max-width: 1280px; margin: 32px auto 0; }
+/* Números: só resultado publicado, com contexto e método a um clique */
+.numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.numeros div { border-top: 2px solid #1B4D3E; padding-top: 8px; }
+.numeros b { display: block; font-size: 30px; line-height: 1.2; color: #1B4D3E; font-variant-numeric: tabular-nums; }
+.numeros span { font-size: 14px; line-height: 1.45; display: block; }
+@media (max-width: 560px) { .numeros { grid-template-columns: 1fr; } }
+.publicacao { margin-top: 112px; }
+.publicacao a { color: #7fd3ae; }
+.publicacao a:hover { color: #fafafa; }
+.publicacao a:focus-visible { outline-color: #fafafa; }
 
 /* Publicação: o momento de silêncio, agora em fundo invertido */
 .publicacao { padding-top: 128px; padding-bottom: 128px; text-align: center; background: #111816; color: #fafafa; }
@@ -103,13 +95,6 @@ html { overflow-x: clip; overflow-y: auto; }
 .publicacao h2 { margin-top: 0; font-size: 17px; font-weight: 500; color: #fafafa; letter-spacing: 0.02em; }
 .publicacao .frase { font-size: clamp(24px, 3.5vw, 30px); font-weight: 700; line-height: 1.3; color: #7fd3ae; margin-top: 24px; }
 .publicacao .apoio { margin-top: 24px; max-width: 30em; margin-inline: auto; }
-
-/* Repertório: volta à coluna estreita */
-.repertorio { margin-top: 96px; }
-.repertorio h2 { margin-top: 0; }
-.repertorio .item { margin-top: 48px; }
-.repertorio h3 { color: #1B4D3E; font-size: 18px; line-height: 1.35; }
-.repertorio .item p { margin-top: 8px; }
 
 /* Método: numeração discreta, sem cartão e sem ícone */
 .metodo { margin-top: 112px; }
@@ -122,9 +107,6 @@ html { overflow-x: clip; overflow-y: auto; }
   letter-spacing: 0.12em; margin-bottom: 4px;
 }
 .metodo li strong { color: #1B4D3E; }
-
-/* Rótulos técnicos das capacidades: só existem visualmente (aria-hidden) */
-.capacidades .rotulo { display: none; }
 
 /* Responsável técnico fecha em coluna estreita; contato em fundo invertido */
 .responsavel { margin-top: 96px; }
@@ -141,23 +123,12 @@ footer { margin-top: 96px; position: relative; }
 /* Elementos de margem: só aparecem acima de 1100px; abaixo disso a
    numeração volta ao fluxo, os rótulos somem e as coordenadas ficam no fluxo */
 @media (min-width: 1100px) {
-  .ficha { display: block; }
   .metodo li { position: relative; }
   .metodo li::before {
     position: absolute; top: 0;
     left: calc((680px - 100vw) / 2);
     font-size: 30px; line-height: 1.2; letter-spacing: 0.06em;
     color: rgba(27, 77, 62, 0.4); margin-bottom: 0;
-  }
-  .capacidades li { position: relative; }
-  .capacidades .rotulo {
-    display: block; position: absolute; top: 0; bottom: 0;
-    right: calc((680px - 100vw) / 2 + 8px);
-    writing-mode: vertical-rl;
-    font-size: 12px; font-weight: 500; letter-spacing: 0.22em;
-    color: rgba(27, 77, 62, 0.45);
-    border-left: 1px solid rgba(27, 77, 62, 0.2);
-    padding-left: 10px;
   }
   .coordenadas {
     position: absolute; top: 32px; margin: 0;
@@ -167,17 +138,17 @@ footer { margin-top: 96px; position: relative; }
 </style>
 </head>
 <body>
-<a class="pular" href="#repertorio">Pular para o conteúdo</a>
+<a class="pular" href="#achado">Pular para o conteúdo</a>
 <header>
   <a class="marca" href="/">
     <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-34,38 V-38 C-29,-12 -15,4 0,14 C15,4 29,-12 34,-38 V38" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="0" cy="31" r="7.5" fill="currentColor"/></svg>
     <span>MERIDIANO TECNOLOGIA</span>
   </a>
   <nav aria-label="Principal">
-    <a href="#repertorio">Repertório</a>
-    <a href="#capacidades">Capacidades</a>
-    <a href="#metodo">Método</a>
-    <a href="#contato">Contato</a>
+    <a href="/transecto/">Transecto BH</a>
+    <a href="/notas/transecto-bh/">Nota técnica</a>
+    <a href="/sobre.html">Sobre</a>
+    <a href="/#contato">Contato</a>
   </nav>
 </header>
 <main>
@@ -188,113 +159,77 @@ footer { margin-top: 96px; position: relative; }
     <video class="abertura-video" muted loop playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1" data-src="/transecto/video/abertura.mp4"></video>
     <div class="abertura-texto">
       <div class="col">
-        <h1>O território para além do que está no mapa: é o que acontece nele.</h1>
-        <p>A Meridiano transforma dado em informação e conhecimento, do campo ao resultado.</p>
-        <p class="abertura-acao"><a href="/transecto/">Abrir o Transecto BH: 4,5 km medidos da rua e do satélite</a></p>
+        <h1>A rua e o satélite na mesma medida.</h1>
+        <p>O Transecto mede um trajeto duas vezes: ao nível de quem passa, com câmera 360° e GPS, e de cima, por satélite. Trecho a trecho, mostra onde as duas leituras concordam e onde se afastam.</p>
+        <p class="abertura-acao"><a href="/transecto/">Abrir o Transecto BH: 4,5 km de Belo Horizonte</a></p>
         <p class="abertura-mov" hidden><button type="button" id="mov" aria-pressed="false">Pausar o vídeo</button></p>
       </div>
     </div>
   </section>
 
-  <section class="repertorio" id="repertorio">
+  <section class="achado" id="achado">
     <div class="col">
-      <h2>Repertório</h2>
-      <div class="item caso">
-        <h3><a href="/transecto/">Transecto BH: a rua e o satélite na mesma medida</a></h3>
-        <p>Ao longo de 4,5 km, o verde que se vê da rua acompanha o que o satélite mede (r = 0,78). Onde as duas leituras se afastam, os casos examinados apontam para geometria, e não para a resolução do sensor.</p>
-        <div class="caso-video">
-          <video controls preload="none" playsinline width="1280" height="720" poster="/transecto/video/transecto-indicadores-capa.jpg" aria-label="Vídeo de 38 segundos, sem som: o trajeto percorrido, com o mapa e as curvas de verde visível, NDVI e temperatura de superfície">
-            <source src="/transecto/video/transecto-indicadores.mp4" type="video/mp4">
-          </video>
-        </div>
-        <p class="apoio"><a href="/transecto/">Peça interativa</a> · <a href="/notas/transecto-bh/">Nota técnica 1</a> · câmera 360°, GPS, Sentinel-2, Landsat · 26/11/2026</p>
-      </div>
-      <div class="item caso">
-        <h3><a href="/sensoriamento/">Quatro cenas, um pipeline</a></h3>
-        <p>72 imagens Sentinel-2, quatro geografias, o mesmo script.</p>
-      </div>
+      <h2>O que a primeira edição encontrou</h2>
+      <p>Em 4,5 km de Belo Horizonte, o verde que se vê da rua acompanha o que o satélite mede. Em 18 dos 91 trechos as duas leituras se afastam, e nos casos examinados o motivo é de geometria: de cima mede-se a área que a vegetação ocupa; da rua, o quanto dela alcança quem passa.</p>
     </div>
-    <div class="plena">
-      <picture>
-        <source type="image/avif" sizes="100vw" srcset="/assets/img/cenas/barragem-salinas_cor-verdadeira_600.avif 600w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1000.avif 1000w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1600.avif 1600w">
-        <img src="/assets/img/cenas/barragem-salinas_cor-verdadeira_1000.webp" sizes="100vw" srcset="/assets/img/cenas/barragem-salinas_cor-verdadeira_600.webp 600w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1000.webp 1000w, /assets/img/cenas/barragem-salinas_cor-verdadeira_1600.webp 1600w" width="1600" height="1602" loading="lazy" alt="Composição Sentinel-2 em cor verdadeira (bandas B4, B3 e B2) da região da Barragem de Salinas, norte de Minas: o reservatório escuro no centro de um mosaico de pastagens, solo exposto e manchas de vegetação">
-      </picture>
-      <p class="ficha" aria-hidden="true">BARRAGEM DE SALINAS · COR VERDADEIRA B4 B3 B2 · SENTINEL-2</p>
+    <div class="caso-video">
+      <video controls preload="none" playsinline width="1280" height="720" poster="/transecto/video/transecto-indicadores-capa.jpg" aria-label="Vídeo de 38 segundos, sem som: o trajeto percorrido, com o mapa e as curvas de verde visível, NDVI e temperatura de superfície">
+        <source src="/transecto/video/transecto-indicadores.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="col">
-      <div class="item">
-        <h3>Diagnóstico socioterritorial para processo participativo municipal</h3>
-        <p>Fluxo de trabalho reprodutível consolidando variáveis sociais e ambientais, com estimativa populacional documentada em premissas e limitações.</p>
+      <div class="numeros" aria-label="Resultados do Transecto BH">
+        <div><b>0,78</b><span>correlação entre o verde visto da rua e o NDVI do Sentinel-2</span></div>
+        <div><b>18 de 91</b><span>trechos de 50 m em que rua e satélite se afastam</span></div>
+        <div><b>5,5 °C</b><span>de temperatura de superfície entre o trecho mais quente e o mais fresco (Landsat)</span></div>
       </div>
-      <div class="item">
-        <h3>Coleta georreferenciada para pesquisa socioambiental</h3>
-        <p>Aplicativos nativos e progressivos com arquitetura offline e online, gestão amostral remota e fila de sincronização.</p>
-      </div>
+      <p class="apoio">Percurso de 26/11/2026. Como cada número foi obtido: <a href="/notas/transecto-bh/">nota técnica</a>.</p>
+      <p><a href="/transecto/">Abrir a peça interativa</a></p>
     </div>
   </section>
 
-  <section class="capacidades" id="capacidades">
+  <section class="secao" id="perguntas">
     <div class="col">
-      <h2>O que a Meridiano faz</h2>
+      <h2>O que o Transecto responde</h2>
       <ul>
-        <li class="principal">
-          <span class="rotulo" aria-hidden="true">SATÉLITE</span>
-          <h3>Sensoriamento remoto e geoprocessamento</h3>
-          <p>Processamento de séries históricas de satélite em nuvem, composições temporais, índices espectrais e detecção de mudança. Análise espacial vetorial e matricial, modelagem de terreno e cartografia temática. Imagens e camadas tratadas para responder perguntas específicas.</p>
-        </li>
-        <li>
-          <span class="rotulo" aria-hidden="true">BASES</span>
-          <h3>Diagnóstico socioterritorial</h3>
-          <p>Integração de bases ambientais, fundiárias e socioeconômicas em análise que caracteriza o território e revela suas particularidades.</p>
-        </li>
-        <li>
-          <span class="rotulo" aria-hidden="true">CAMPO</span>
-          <h3>Sistemas de coleta em campo</h3>
-          <p>Aplicativos que funcionam sem conectividade, com registro georreferenciado, regras de consistência e exportação em múltiplos formatos.</p>
-        </li>
-        <li>
-          <span class="rotulo" aria-hidden="true">PIPELINE</span>
-          <h3>Infraestrutura de dado</h3>
-          <p>Fluxos operacionais reprodutíveis, bases documentadas e produtos digitais que preservam procedência.</p>
-        </li>
+        <li>Onde a arborização registrada de cima chega, de fato, a quem caminha ou dirige.</li>
+        <li>Quais trechos de uma via têm a superfície mais quente, e o que a imagem mostra neles.</li>
+        <li>Onde a rua e o satélite discordam, e por quê.</li>
+      </ul>
+      <p>Serve a quem planeja, avalia ou pesquisa ruas: equipes de arborização e clima urbano, consultorias de urbanismo e meio ambiente, grupos de pesquisa.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="entrega">
+    <div class="col">
+      <h2>O que se recebe</h2>
+      <p>O mesmo que está publicado para Belo Horizonte, feito para o trajeto que interessa: uma avenida, um bairro, uma rota.</p>
+      <ul>
+        <li><strong>Peça interativa.</strong> Imagem, mapa e curvas sincronizados, trecho a trecho.</li>
+        <li><strong>Tabela por segmento de 50 metros.</strong> Indicadores da rua e do satélite lado a lado, em CSV e GeoJSON.</li>
+        <li><strong>Nota técnica.</strong> Fontes, método e limites, para que o resultado possa ser conferido.</li>
+        <li><strong>Imagens tratadas.</strong> Rostos e placas borrados e revisados antes da entrega.</li>
       </ul>
     </div>
   </section>
 
-  <div class="plena plena-solo">
-    <picture>
-      <source type="image/avif" sizes="100vw" srcset="/assets/img/cenas/tres-marias_swir_600.avif 600w, /assets/img/cenas/tres-marias_swir_1000.avif 1000w, /assets/img/cenas/tres-marias_swir_1600.avif 1600w">
-      <img src="/assets/img/cenas/tres-marias_swir_1000.webp" sizes="100vw" srcset="/assets/img/cenas/tres-marias_swir_600.webp 600w, /assets/img/cenas/tres-marias_swir_1000.webp 1000w, /assets/img/cenas/tres-marias_swir_1600.webp 1600w" width="1600" height="1588" loading="lazy" alt="Composição Sentinel-2 SWIR (bandas B12, B8A e B4) do reservatório de Três Marias: a água em preto, a vegetação em verde vivo e o solo exposto do cerrado seco em tons claros">
-    </picture>
-    <p class="ficha" aria-hidden="true">TRÊS MARIAS · SWIR B12 B8A B4 · SENTINEL-2</p>
-  </div>
-
-  <section class="publicacao">
+  <section class="metodo" id="como">
     <div class="col">
-      <h2>Capacidade de publicação com procedência</h2>
-      <p class="frase">Fonte, método e alcance, sempre declarados.</p>
-      <p class="apoio">A Meridiano produz material com padrão rigoroso: fonte, método explícito, limitações declaradas e resultado reproduzível.</p>
+      <h2>Como funciona</h2>
+      <ol>
+        <li><strong>Percurso.</strong> O trajeto é percorrido com câmera 360° e GPS. Cada imagem sai com posição e hora.</li>
+        <li><strong>Leitura da rua.</strong> Um modelo de segmentação classifica cada pixel (vegetação, céu, edificação, via) e mede quanto de cada classe ocupa o campo de visão.</li>
+        <li><strong>Leitura de cima.</strong> Para os mesmos trechos: vegetação pelo Sentinel-2, temperatura de superfície pelo Landsat e altura das árvores pelo mapa da Meta e do WRI.</li>
+        <li><strong>Cruzamento.</strong> As duas leituras são comparadas em segmentos de 50 metros, e cada discordância é examinada na imagem.</li>
+      </ol>
     </div>
   </section>
 
-  <section class="metodo" id="metodo">
+  <section class="publicacao">
     <div class="col">
-      <h2>Método</h2>
-    </div>
-    <div class="plena">
-      <picture>
-        <source type="image/avif" sizes="100vw" srcset="/assets/img/cenas/fortaleza_ndvi_600.avif 600w, /assets/img/cenas/fortaleza_ndvi_1000.avif 1000w, /assets/img/cenas/fortaleza_ndvi_1600.avif 1600w">
-        <img src="/assets/img/cenas/fortaleza_ndvi_1000.webp" sizes="100vw" srcset="/assets/img/cenas/fortaleza_ndvi_600.webp 600w, /assets/img/cenas/fortaleza_ndvi_1000.webp 1000w, /assets/img/cenas/fortaleza_ndvi_1600.webp 1600w" width="1600" height="1593" loading="lazy" alt="Índice de vegetação NDVI de Fortaleza, calculado de composição Sentinel-2: a malha urbana em tons claros, as matas e parques em verde escuro e o oceano em cinza neutro">
-      </picture>
-      <p class="ficha ficha-escura" aria-hidden="true">FORTALEZA · NDVI B8 B4 · SENTINEL-2</p>
-    </div>
-    <div class="col">
-      <ol>
-        <li><strong>Entendimento da demanda.</strong> Antes de escolher ferramenta, entender que decisão o dado precisa apoiar. Escopo, escala e fontes disponíveis definem o contexto de trabalho.</li>
-        <li><strong>Estruturação do trabalho.</strong> Fonte, método e limitações definidos antes do primeiro cálculo.</li>
-        <li><strong>Consolidação no contexto.</strong> Análise e sistema validados em diferentes condições de uso.</li>
-        <li><strong>Entrega.</strong> Dado tratado, o processo que o gerou e a documentação que o descreve.</li>
-      </ol>
+      <h2>Publicado por inteiro</h2>
+      <p class="frase">Fonte, método e alcance, sempre declarados.</p>
+      <p class="apoio">A primeira edição mede um trajeto, em um dia, com a câmera dentro do veículo. Os resultados descrevem esse percurso, não a cidade. Está tudo na <a href="/notas/transecto-bh/">nota técnica</a>, com os dados e o código.</p>
     </div>
   </section>
 
@@ -310,7 +245,7 @@ footer { margin-top: 96px; position: relative; }
   <section class="contato" id="contato">
     <div class="col">
       <h2>Contato</h2>
-      <p>Estamos abertos para conversar sobre a sua demanda. Descreva o contexto e a decisão que o dado precisa apoiar.</p>
+      <p>Descreva o trajeto e a pergunta que ele precisa responder.</p>
       <p class="canais"><a href="https://wa.me/5531975097001">WhatsApp (31) 9 7509-7001</a> · <a href="mailto:hugo@meridianotecnologia.com.br">hugo@meridianotecnologia.com.br</a></p>
     </div>
   </section>

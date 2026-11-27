@@ -81,9 +81,10 @@ header,footer{max-width:1280px}
     <span>MERIDIANO TECNOLOGIA</span>
   </a>
   <nav aria-label="Principal">
-    <a href="/trabalhos.html" aria-current="page">Trabalhos</a>
-    <a href="/metodo.html">Método</a>
+    <a href="/transecto/" aria-current="page">Transecto BH</a>
+    <a href="/notas/transecto-bh/">Nota técnica</a>
     <a href="/sobre.html">Sobre</a>
+    <a href="/#contato">Contato</a>
   </nav>
 </header>
 
@@ -165,7 +166,7 @@ header,footer{max-width:1280px}
   </ul>
 
   <h2>Método</h2>
-  <p>De cada imagem foi usado o recorte do para-brisa. Um modelo de segmentação semântica classifica cada pixel (vegetação, céu, edificação, via e outros), e a fração de cada classe é ponderada pelo ângulo que ocupa no campo de visão. Os primeiros 500 metros do percurso foram excluídos para não expor o ponto de partida. O trajeto restante foi dividido em segmentos de 50 metros; os indicadores orbitais são a média dos pixels num entorno de 30 metros de cada segmento. Rostos e placas foram borrados por detecção automática, em duas passadas, e a parte inferior da carroceria dos veículos próximos foi borrada por inteiro.</p>
+  <p>De cada imagem foi usado o recorte do para-brisa. Um modelo de segmentação semântica classifica cada pixel (vegetação, céu, edificação, via e outros), e a fração de cada classe é ponderada pelo ângulo que ocupa no campo de visão. Os primeiros 500 metros do percurso foram excluídos para não expor o ponto de partida. O trajeto restante foi dividido em segmentos de 50 metros; os indicadores orbitais são a média dos pixels num entorno de 30 metros de cada segmento. Rostos e placas foram borrados por detecção automática: rostos e cabeças de pedestres a partir da segmentação, placas por um detector treinado para essa tarefa.</p>
 
   <h2>Limites</h2>
   <ul>
@@ -178,6 +179,9 @@ header,footer{max-width:1280px}
 
   <h2>Dados</h2>
   <p><a href="/notas/transecto-bh/">Nota técnica completa</a> · <a href="dados/cruzamento_segmentos.csv">Tabela por segmento (CSV)</a> · <a href="dados/segmentos.geojson">Segmentos (GeoJSON)</a> · <a href="dados/indicadores_fotos.csv">Indicadores por imagem (CSV)</a></p>
+
+  <h2>Este estudo no seu trajeto</h2>
+  <p>O Transecto pode ser feito para outra avenida, outro bairro ou outra rota. Descreva o trajeto e a pergunta que ele precisa responder: <a href="https://wa.me/5531975097001">WhatsApp</a> ou <a href="mailto:hugo@meridianotecnologia.com.br">e-mail</a>.</p>
 </section>
 </main>
 

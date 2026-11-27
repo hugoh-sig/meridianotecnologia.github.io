@@ -47,7 +47,7 @@ d.text((W-40,34),"Meridiano Tecnologia",font=F("Semibold",22),fill=(255,255,255,
 fv=F("Bold",26); fk=F("Bold",24)
 a0,a1=int(sys.argv[1]),int(sys.argv[2])
 for n in range(a0,min(a1,len(fotos))):
-    f=fotos[n]; im=Image.open(O+"web/"+f["arquivo"][:8]+".jpg").convert("RGB")
+    f=fotos[n]; im=Image.open(O+"web2/"+f["arquivo"][:8]+".jpg").convert("RGB")
     ch=int(im.height*0.70); cw=int(ch*W/H); x0=(im.width-cw)//2; im=im.crop((x0,im.height-ch,x0+cw,im.height)).resize((W,H),Image.LANCZOS).convert("RGBA")
     im.alpha_composite(base); dd=ImageDraw.Draw(im); dist=float(f["dist_m"])
     dd.line([(PX+x,PY+y) for x,y in Q[:n+1]]+[(PX+Q[n][0],PY+Q[n][1])],fill=(255,90,60,255),width=5)

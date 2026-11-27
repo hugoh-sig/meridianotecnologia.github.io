@@ -24,6 +24,7 @@ Gerado em 26/11/2026. Complementa a Nota técnica 1 (`/notas/transecto-bh/`).
 | `bisenetv2.py` | github.com/CoinCheung/BiSeNet, lib/models/bisenetv2.py (master em 26/11/2026) | `c67cb04995daedee1de09dcacd432d0666962f4b201ee4b78b359856b41f2a44` |
 | `yunet.onnx` | github.com/opencv/opencv_zoo, face_detection_yunet_2023mar.onnx | `8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4` |
 | `lpd.onnx` | github.com/opencv/opencv_zoo, license_plate_detection_lpd_yunet_2023mar.onnx | `6d4978a7b6d25514d5e24811b82bfb511d166bdd8ca3b03aa63c1623d4d039c7` |
+| `yolo-v9-s-608-license-plates-end2end.onnx` | github.com/ankandrew/open-image-models, release assets (pacote PyPI open-image-models 0.6.0) | `2b878b38d9aa07b6ddc3ea75c4ffcb39869bc5c218e0a14002f60ab2f7b0be9a` |
 
 ## Ambiente
 
@@ -36,7 +37,7 @@ Gerado em 26/11/2026. Complementa a Nota técnica 1 (`/notas/transecto-bh/`).
 1. `fit.py`, `exif.py`, `cross.py`, `trilha.py` — trilha única e segmentos de 50 m.
 2. `processa.py` (usa `prep.py`, `prep2.py`) — recorte do para-brisa, segmentação, primeira passada de borrão, indicadores por foto.
 3. `gee_indicadores.py`, `gee_validacao.py` — indicadores orbitais e validação (Earth Engine, projeto do usuário).
-4. `passada2.py`, `passada3.py` — segunda e terceira passadas de borrão.
+4. `limpo.py` (usa `placas_yolo.py`) — borrão das imagens publicadas, refeito a partir das fotos originais: rostos (YuNet) e cabeças restritos às máscaras de pessoa e veículo; placas pelo detector YOLOv9. Substitui `passada2.py` e `passada3.py`, usados na primeira publicação e mantidos como registro.
 5. `corte.py` — exclusão dos primeiros 500 m, renumeração e tabelas publicadas.
 6. `video.py`, `video_limpo.py` e ffmpeg — vídeos.
 
