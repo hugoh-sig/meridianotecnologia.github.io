@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verde visível, céu aberto e altitude: um transecto de 14 km em Belo Horizonte · Nota técnica 2 · Meridiano Tecnologia</title>
+<meta name="description" content="Nota técnica: replicação, em 273 trechos de 50 m, da comparação entre a vegetação vista da rua e a medida por satélite, com câmera 360° no teto, validação por pontos e teste de repetibilidade.">
+<meta name="citation_title" content="Verde visível, céu aberto e altitude: um transecto de 14 km em Belo Horizonte com câmera 360° no teto">
+<meta name="citation_author" content="Salis, Hugo">
+<meta name="citation_publication_date" content="2026/11/28">
+<meta name="citation_technical_report_institution" content="Meridiano Tecnologia">
+<meta name="citation_technical_report_number" content="2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+:root{--fundo:#fafafa;--texto:#111816;--verde:#1B4D3E;--escuro:#14211c;--linha:#dfe5e2;--suave:#5b6b64;--c-pos:#c8322e;--c-neg:#2b6cb0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+article{max-width:680px;margin:0 auto;padding:48px 24px 0}
+.sobre{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--verde)}
+h1{margin:0 0 16px;font-size:clamp(26px,3.6vw,38px);line-height:1.2;font-weight:700;color:var(--verde)}
+.autor{margin:0 0 24px;font-size:15px;color:var(--suave)}
+h2{font-size:21px;font-weight:700;color:var(--verde);margin:40px 0 8px}
+h3{font-size:17px;font-weight:700;margin:24px 0 4px}
+.resumo{border-left:3px solid var(--verde);padding:4px 0 4px 16px;margin:16px 0}
+.resumo h2{margin:0 0 4px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.resumo p{margin:0 0 8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--verde)}
+td.n,th.n{text-align:right}
+figure{margin:24px 0}
+figure img,figure svg{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{font-size:14px;color:var(--suave);margin-top:8px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duas div{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:6px}
+.duas img{position:absolute;bottom:0;left:50%;height:135%;width:auto;max-width:none;transform:translateX(-50%)}
+#disp text{font:12px Inter,system-ui,sans-serif;fill:var(--suave)}
+.citar{background:#f0f3f1;border-radius:6px;padding:12px 16px;font-size:15px}
+.chamada{display:inline-block;margin:8px 0;padding:8px 16px;background:var(--verde);color:#fff;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px}
+ol.refs{padding-left:20px;font-size:15px}
+a{color:var(--verde)}
+@media (max-width:600px){.duas{grid-template-columns:1fr}}
+main{max-width:none;padding-inline:0}
+article ul,article ol{padding-left:20px}
+article h1{margin-top:0}
+@media (max-width:560px){table{display:block;overflow-x:auto}}
+article p,article li{overflow-wrap:anywhere}
+@media (max-width:560px){th,td{white-space:normal}}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="/">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-34,38 V-38 C-29,-12 -15,4 0,14 C15,4 29,-12 34,-38 V38" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="0" cy="31" r="7.5" fill="currentColor"/></svg>
+    <span>MERIDIANO TECNOLOGIA</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="/#edicoes">Transecto BH</a>
+    <a href="/notas/transecto-bh-2/" aria-current="page">Nota técnica</a>
+    <a href="/sobre.html">Sobre</a>
+    <a href="/#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+<article>
+<p class="sobre">Nota técnica 2 · 28 de novembro de 2026</p>
+<h1>Verde visível, céu aberto e altitude: um transecto de 14 km em Belo Horizonte com câmera 360° no teto</h1>
+<p class="autor">Hugo Salis · Meridiano Tecnologia, Belo Horizonte, MG</p>
+
+<section class="resumo">
+<h2>Resumo</h2>
+<p>Esta nota repete, num percurso novo, a comparação da Nota técnica 1 entre a vegetação vista da rua e a medida por satélite. Foram percorridos cerca de 14 km de vias de Belo Horizonte, com 280 m de desnível, divididos em {{N}} trechos de 50 m, com uma câmera 360° no teto do veículo. Hipóteses e critérios foram escritos antes do processamento. O verde visível acompanhou o NDVI do Sentinel-2 com correlação por postos de {{H1}} (intervalo de 95%: {{H1IC}}), acima do 0,78 da primeira edição. A temperatura de superfície cai com o verde visível ({{H3A}}) e com a altitude ({{H4A}}), e sobe com o céu aberto ({{H3B}}); descontada a altitude, a relação com o verde permanece ({{H4B}}). Em {{PARES}} pares de trechos percorridos nos dois sentidos, a correlação intraclasse do verde visível foi de {{ICCV}}. O modelo de segmentação acertou {{VA}} de {{VPTS}} pontos classificados à mão. Apenas {{NDISC}} trechos tiveram leituras discordantes entre rua e satélite, o que impediu repetir o teste da explicação geométrica proposta na primeira edição.</p>
+</section>
+
+<section class="resumo" lang="en">
+<h2>Abstract</h2>
+<p>This note replicates, on a new route, the comparison between street-level visible greenery and satellite vegetation reported in Technical Note 1. About 14 km of streets in Belo Horizonte, Brazil, with 280 m of elevation gain, were covered with a roof-mounted 360° camera and split into {{N}} segments of 50 m. Hypotheses and decision criteria were written before processing. Visible greenery tracked Sentinel-2 NDVI with a rank correlation of {{H1}} (95% interval {{H1IC}}), higher than the 0.78 of the first edition. Land surface temperature decreases with visible greenery ({{H3A}}) and with altitude ({{H4A}}) and increases with sky openness ({{H3B}}); controlling for altitude, the association with greenery remains ({{H4B}}). For {{PARES}} segment pairs driven in both directions, the intraclass correlation of visible greenery was {{ICCV}}. The segmentation model agreed with {{VA}} of {{VPTS}} manually labelled points. Only {{NDISC}} segments showed discordant street and satellite readings, so the geometric explanation proposed in the first edition could not be retested.</p>
+</section>
+
+<p><a class="chamada" href="/transecto/2/">Abrir a peça interativa</a></p>
+
+<h2>1. Pergunta</h2>
+<p>A Nota técnica 1 comparou, em 91 trechos, o verde visível ao nível da rua, na linha do <i>Green View Index</i> (Yang et al., 2009; Li et al., 2015), com o NDVI do Sentinel-2, e encontrou correlação de 0,78. Aquele estudo foi exploratório: o dado chegou antes da pergunta. Este parte de perguntas escritas antes do processamento. O resultado se repete em outro percurso, com a câmera em outra posição e sob outro céu? E o que a vista completa da esfera acrescenta, em céu aberto, sombra e altitude?</p>
+
+<h2>2. Dados</h2>
+<table>
+<tr><th>Fonte</th><th>O que fornece</th><th>Resolução e data</th></tr>
+<tr><td>GoPro MAX 2, no teto do veículo</td><td>Fotos 360° com posição</td><td>7680×3840; uma a cada 2 s; 28/11/2026, 15h32 a 16h15</td></tr>
+<tr><td>Garmin Instinct Solar</td><td>Trajeto para conferência</td><td>1 Hz</td></tr>
+<tr><td>Sentinel-2 SR</td><td>NDVI</td><td>10 m; mediana de 01/12/2025 a 27/11/2026</td></tr>
+<tr><td>Landsat 8 e 9, Coleção 2 Nível 2</td><td>Temperatura de superfície</td><td>Banda termal; mesma janela</td></tr>
+<tr><td>Global Canopy Height (Meta e WRI)</td><td>Altura de dossel</td><td>1 m; imagens de anos anteriores a 2026</td></tr>
+<tr><td>Copernicus DEM GLO-30</td><td>Altitude</td><td>30 m</td></tr>
+<tr><td>IDE-BHGEO, Prefeitura de Belo Horizonte</td><td>Parques e praças</td><td>Consulta em 28/11/2026</td></tr>
+</table>
+<p>Das 1.248 fotos, 1.150 têm posição; 1.067 restam após a exclusão dos primeiros e dos últimos 500 m e de tudo a menos de 300 m da partida; 789 avançam pelo menos 3 m em relação à anterior e entram na análise. A câmera ficou parada por três minutos durante a subida, o que deixou um vazio de 1,4 km. A altitude do relógio estava deslocada cerca de 400 m em relação ao GPS da câmera e não foi usada; a altitude vem do modelo de terreno.</p>
+
+<h2>3. Método</h2>
+<h3>3.1 Protocolo</h3>
+<p>Medidas, hipóteses e critérios de decisão foram registrados em 28/11/2026, às 16h55, antes de qualquer segmentação ou consulta de satélite. Três alterações posteriores, todas anteriores aos resultados, estão datadas no mesmo documento: a troca do modelo de segmentação, depois de um teste em duas fotos; a redução do segundo modelo a um subconjunto de fotos, por tempo de processamento; e o tamanho mínimo da amostra de validação.</p>
+<h3>3.2 Medidas da rua</h3>
+<p>Cada foto é reprojetada em cinco vistas em perspectiva (frente, direita, trás, esquerda e cima), com 100° de campo. Cada vista é classificada pixel a pixel por um modelo SegFormer-B5 (Xie et al., 2021) treinado no conjunto ADE20K (Zhou et al., 2017), e as classes voltam para um mapa único da esfera. Os pixels do próprio veículo são excluídos. Todas as frações são ponderadas pelo ângulo sólido de cada pixel.</p>
+<ul>
+<li><b>Verde visível:</b> fração de vegetação entre −30° e +60° de elevação, nos 360° de azimute.</li>
+<li><b>Verde visível à frente:</b> a mesma fração no recorte do para-brisa usado na Nota técnica 1 (±78° de azimute, −14° a +70° de elevação).</li>
+<li><b>Céu aberto:</b> fração do hemisfério superior classificada como céu, com ponderação pelo cosseno do ângulo zenital, que é a definição do fator de visão do céu obtido de imagem hemisférica (Steyn, 1980).</li>
+<li><b>Sombra (exploratória):</b> a posição do sol é calculada por hora, local e rumo do veículo, e registra-se a classe do mapa nessa direção.</li>
+</ul>
+<p>O alinhamento da câmera foi conferido pelo próprio sol: em 55 fotos com o sol visível, a posição calculada difere do ponto mais brilhante da imagem em −3,7° de azimute e +3,9° de elevação (medianas).</p>
+<h3>3.3 Medidas de satélite e comparação</h3>
+<p>Para cada trecho calculou-se a média dos pixels num entorno de 30 m: NDVI (máscara Cloud Score+ ≥ 0,60; Pasquarella et al., 2023), temperatura de superfície, altitude e cobertura de copa, definida como a fração de pixels de 1 m com altura de dossel de 3 m ou mais (Tolan et al., 2024). As relações são medidas por correlação de postos (Spearman, 1904). Como trechos vizinhos se parecem, os intervalos de 95% vêm de reamostragem em blocos de 10 trechos contíguos (Künsch, 1989), com 2.000 repetições; não se relatam valores-p. A discordância entre rua e satélite é a diferença entre o posto do verde visível e o posto do NDVI, dividida pelo número de trechos, com o mesmo limiar convencional de 0,25 da primeira edição.</p>
+<h3>3.4 Repetibilidade, segundo modelo e validação</h3>
+<p>Parte do percurso foi feita nos dois sentidos. Formaram-se pares de trechos a menos de 25 m um do outro e com rumos opostos, e calculou-se a correlação intraclasse de concordância absoluta (Shrout e Fleiss, 1979) e os limites de concordância (Bland e Altman, 1986). Um segundo modelo, SegFormer-B5 treinado no conjunto Cityscapes (Cordts et al., 2016), foi aplicado à foto de referência de cada trecho e às fotos da validação, {{H6N}} no total. Para a validação, sortearam-se 30 fotos (10 por terço do percurso) e 40 pontos em cada uma, com probabilidade proporcional ao ângulo sólido; cada ponto foi classificado pelo autor sem ver a resposta do modelo. Os intervalos são os de Wilson (1927).</p>
+
+<h2>4. Resultados</h2>
+<h3>4.1 Verde visível e NDVI</h3>
+<p>O verde visível variou de {{VMIN}} a {{VMAX}} entre trechos (média de {{VMED}}); o NDVI, de {{NMIN}} a {{NMAX}} (média de {{NMED}}). A correlação por postos é de {{H1}} (intervalo de 95%: {{H1IC}}; Pearson {{H1R}}). Pelo critério do protocolo, a relação da primeira edição foi replicada.</p>
+<figure>
+{{SVG}}
+<figcaption>Figura 1. Cada ponto é um trecho de 50 m. Em vermelho, os trechos em que a rua é mais verde que o satélite; em azul, o único em que o satélite é mais verde que a rua.</figcaption>
+</figure>
+<table>
+<tr><th>Par de variáveis</th><th class="n">ρ de Spearman</th><th class="n">Intervalo de 95%</th></tr>
+<tr><td>Verde visível × NDVI (10 m)</td><td class="n">{{H1}}</td><td class="n">{{H1IC}}</td></tr>
+<tr><td>Verde visível à frente × NDVI</td><td class="n">{{FR}}</td><td class="n">{{FRIC}}</td></tr>
+<tr><td>Verde visível × cobertura de copa (1 m)</td><td class="n">{{VC}}</td><td class="n">{{VCIC}}</td></tr>
+<tr><td>NDVI × cobertura de copa (1 m)</td><td class="n">{{NC}}</td><td class="n">{{NCIC}}</td></tr>
+<tr><td>Verde visível × temperatura de superfície</td><td class="n">{{H3A}}</td><td class="n">{{H3AIC}}</td></tr>
+<tr><td>Céu aberto × temperatura de superfície</td><td class="n">{{H3B}}</td><td class="n">{{H3BIC}}</td></tr>
+<tr><td>NDVI × temperatura de superfície</td><td class="n">{{NT}}</td><td class="n">{{NTIC}}</td></tr>
+<tr><td>Altitude × temperatura de superfície</td><td class="n">{{H4A}}</td><td class="n">{{H4AIC}}</td></tr>
+<tr><td>Verde visível × temperatura, controlada a altitude</td><td class="n">{{H4B}}</td><td class="n">{{H4BIC}}</td></tr>
+</table>
+<p>A correlação com o recorte do para-brisa da primeira edição ({{FR}}) é quase igual à da vista completa. O aumento em relação a 0,78 não vem, portanto, do campo de visão. Este estudo não permite dizer se vem do modelo de segmentação, do percurso, que tem mais contraste entre o centro edificado e a avenida arborizada, ou dos dois.</p>
+
+<h3>4.2 Temperatura, céu aberto e altitude</h3>
+<p>A temperatura de superfície variou de {{TMIN}} °C a {{TMAX}} °C, e a altitude, de {{AMIN}} m a {{AMAX}} m. Em terços do verde visível, a média é de {{T1}} °C no menos verde, {{T2}} °C no intermediário e {{T3}} °C no mais verde. O céu aberto variou de {{CMIN}} a {{CMAX}} e se associa a superfície mais quente. A temperatura cai com a altitude, e neste percurso os trechos altos são também os mais arborizados. Controlada a altitude, a correlação entre verde visível e temperatura passa de {{H3A}} para {{H4B}}, com intervalo que não inclui zero.</p>
+
+<h3>4.3 Discordância entre rua e satélite</h3>
+<table>
+<tr><th>Grupo</th><th class="n">Trechos</th><th class="n">Verde visível</th><th class="n">NDVI</th><th class="n">Copa (1 m)</th></tr>
+<tr><td>Rua mais verde que o satélite</td>{{GRUA}}</tr>
+<tr><td>Satélite mais verde que a rua</td>{{GSAT}}</tr>
+<tr><td>Concordantes</td>{{GIG}}</tr>
+</table>
+<p>Com um único trecho no grupo "satélite mais verde", a hipótese de que esses trechos ficam mais perto de parques e praças não pôde ser testada. Na primeira edição, 18 de 91 trechos eram discordantes; aqui, {{NDISC}} de {{N}}.</p>
+
+<h3>4.4 Repetibilidade entre ida e volta</h3>
+<p>Em {{PARES}} pares, a correlação intraclasse do verde visível foi de {{ICCV}}, com viés de {{VIESV}} ponto percentual e limites de concordância de {{LCV}} pontos percentuais. A da edificação foi de {{ICCE}}. A do céu aberto foi de {{ICCC}}, com limites de {{LCC}} pontos percentuais: a pista de ida e a de volta ficam sob copas diferentes, e a medida varia com a posição lateral na via.</p>
+
+<h3>4.5 Segundo modelo</h3>
+<p>Nas {{H6N}} fotos comuns, o verde visível dos dois modelos tem correlação de postos de {{H6}}; o modelo treinado no Cityscapes registra em média {{H6D}} pontos percentuais a mais de vegetação. Com ele, a correlação com o NDVI é de {{H6H1}}, e o veredito de replicação é o mesmo.</p>
+
+<h3>4.6 Validação da segmentação</h3>
+<p>Dos 1.200 pontos, 16 foram classificados como indefinidos e ficaram de fora. O modelo principal acertou {{VA}} ({{VAIC}}); o segundo, {{VB}} ({{VBIC}}).</p>
+<table>
+<tr><th>Classe</th><th class="n">ADE20K</th><th class="n">Intervalo de 95%</th><th class="n">Cityscapes</th><th class="n">Pontos</th></tr>
+{{VALINHAS}}
+</table>
+<p>Os valores por classe são a fração dos pontos de cada classe, segundo a classificação manual, que o modelo atribuiu à mesma classe. O segundo modelo erra mais o céu, o que pesa no fator de visão do céu e é coerente com a escolha do primeiro como principal, feita no protocolo.</p>
+
+<h3>4.7 Sombra (exploratório)</h3>
+<p>Na direção calculada do sol, o mapa de classes registra céu em {{SOLCEU}} das fotos, vegetação em {{SOLCOPA}} e edificação em {{SOLEDIF}}. O dia tinha nuvens: "céu" inclui sol encoberto, e a medida indica obstrução por copa ou prédio, não insolação.</p>
+
+<h2>5. Discussão</h2>
+<p>A relação entre o verde visto da rua e o medido por satélite se repetiu num percurso três vezes maior, com outra posição de câmera, outro céu e dois modelos de segmentação. A medida da rua mostrou-se repetível entre passagens e concordante com a classificação manual. A relação com a temperatura de superfície tem o sinal esperado e resiste ao controle da altitude, mas é menor do que a correlação bruta sugere.</p>
+<p>A explicação geométrica da primeira edição, segundo a qual rua e satélite divergem porque um mede área e o outro, o que alcança quem passa, não foi contrariada nem confirmada: quase não houve divergência a explicar.</p>
+
+<h2>6. Limites</h2>
+<ul>
+<li>Uma passagem, em um dia e um horário, com sol entre nuvens. Os resultados descrevem este percurso, não a cidade.</li>
+<li>A câmera fica a cerca de 2 m do chão, acima do olho de um pedestre.</li>
+<li>Vazio de 1,4 km na subida.</li>
+<li>A temperatura é a de superfície, numa mediana anual, e não a do ar na hora da coleta.</li>
+<li>Altitude e arborização estão associadas neste percurso; o controle estatístico não as separa por completo.</li>
+<li>O céu aberto vale para a faixa percorrida; entre pistas da mesma via a medida muda.</li>
+<li>A validação foi feita por uma pessoa, o autor. Não há medida de concordância entre classificadores.</li>
+<li>O mapa de altura de dossel usa imagens de anos anteriores a 2026.</li>
+<li>O limiar de discordância de 0,25 é uma convenção.</li>
+</ul>
+
+<h2>7. Reprodutibilidade</h2>
+<p>O protocolo, os scripts e as tabelas acompanham esta nota: <a href="../../transecto/2/dados/segmentos.csv">tabela por trecho (CSV)</a> e <a href="../../transecto/2/dados/transecto2.json">dados da peça (JSON)</a>. As imagens publicadas tiveram rostos e placas borrados por detecção automática, com revisão humana das 273 imagens; as originais não são distribuídas.</p>
+
+<h2>Como citar</h2>
+<p class="citar">Salis, H. (2026). <i>Verde visível, céu aberto e altitude: um transecto de 14 km em Belo Horizonte com câmera 360° no teto</i>. Nota técnica 2. Belo Horizonte: Meridiano Tecnologia. Disponível em: https://meridianotecnologia.com.br/notas/transecto-bh-2/</p>
+
+<h2>Referências</h2>
+<ol class="refs">
+<li>Bland, J. M., Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. <i>The Lancet</i>, 327(8476), 307–310.</li>
+<li>Cordts, M., Omran, M., Ramos, S., Rehfeld, T., Enzweiler, M., Benenson, R., Franke, U., Roth, S., Schiele, B. (2016). The Cityscapes dataset for semantic urban scene understanding. <i>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 3213–3223. doi:10.1109/CVPR.2016.350</li>
+<li>Künsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. <i>The Annals of Statistics</i>, 17(3), 1217–1241. doi:10.1214/aos/1176347265</li>
+<li>Li, X., Zhang, C., Li, W., Ricard, R., Meng, Q., Zhang, W. (2015). Assessing street-level urban greenery using Google Street View and a modified green view index. <i>Urban Forestry &amp; Urban Greening</i>, 14, 675–685. doi:10.1016/j.ufug.2015.06.006</li>
+<li>Pasquarella, V. J., Brown, C. F., Czerwinski, W., Rucklidge, W. J. (2023). Comprehensive quality assessment of optical satellite imagery using weakly supervised video learning. <i>Proceedings of the IEEE/CVF CVPR Workshops</i>, 2125–2135. doi:10.1109/CVPRW59228.2023.00206</li>
+<li>Salis, H. (2026). <i>Verde orbital e verde percebido: um transecto de 4,5 km em Belo Horizonte</i>. Nota técnica 1. Belo Horizonte: Meridiano Tecnologia.</li>
+<li>Shrout, P. E., Fleiss, J. L. (1979). Intraclass correlations: uses in assessing rater reliability. <i>Psychological Bulletin</i>, 86(2), 420–428. doi:10.1037/0033-2909.86.2.420</li>
+<li>Spearman, C. (1904). The proof and measurement of association between two things. <i>The American Journal of Psychology</i>, 15(1), 72–101.</li>
+<li>Steyn, D. G. (1980). The calculation of view-factors from fisheye-lens photographs: research note. <i>Atmosphere-Ocean</i>, 18(3), 254–258. doi:10.1080/07055900.1980.9649091</li>
+<li>Tolan, J. et al. (2024). Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar. <i>Remote Sensing of Environment</i>, 300, 113888. doi:10.1016/j.rse.2023.113888</li>
+<li>Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. <i>Journal of the American Statistical Association</i>, 22(158), 209–212.</li>
+<li>Xie, E., Wang, W., Yu, Z., Anandkumar, A., Alvarez, J. M., Luo, P. (2021). SegFormer: simple and efficient design for semantic segmentation with transformers. <i>Advances in Neural Information Processing Systems</i>, 34, 12077–12090.</li>
+<li>Yang, J., Zhao, L., McBride, J., Gong, P. (2009). Can you see green? Assessing the visibility of urban forests in cities. <i>Landscape and Urban Planning</i>, 91(2), 97–104. doi:10.1016/j.landurbplan.2008.12.004</li>
+<li>Zhou, B., Zhao, H., Puig, X., Fidler, S., Barriuso, A., Torralba, A. (2017). Scene parsing through ADE20K dataset. <i>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 5122–5130. doi:10.1109/CVPR.2017.544</li>
+</ol>
+</article>
+</main>
+
+<footer>
+  <p>Meridiano Tecnologia · Belo Horizonte, MG · 2026</p>
+  <p><a href="https://wa.me/5531975097001">WhatsApp (31) 9 7509-7001</a> · <a href="mailto:hugo@meridianotecnologia.com.br">hugo@meridianotecnologia.com.br</a></p>
+  <p><a href="/privacidade.html">Privacidade</a></p>
+</footer>
+</body>
+</html>

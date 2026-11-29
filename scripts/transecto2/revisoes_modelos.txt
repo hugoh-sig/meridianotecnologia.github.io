@@ -1,0 +1,22 @@
+Revisões dos modelos do Hugging Face usadas na execução de 28/11/2026
+(lidas do cache local do Hugging Face depois da execução; transformers 5.24.1)
+
+nvidia/segformer-b5-finetuned-ade-640-640
+  revisão (refs/main): 739f5d4692954e4a185eac280dec1ba5a7d52f1d
+    config.json
+    pytorch_model.bin    sha256 a3dbf2d7a9912203078f304d88df8cfee9fd752ca2d2413f82036bdb02c5e7df
+  revisão (refs/pr/3):  f4c8e8f5b581b6bc8ed5208e4bd139d95f65610f
+    model.safetensors    sha256 3f451be733bc5f69227886ef4a472a373f3440ad11b59b3b82cf50f500855b62
+
+nvidia/segformer-b5-finetuned-cityscapes-1024-1024
+  revisão (refs/main): 2c6f153e4c23c229e2fa2b188eb250607e030cd8
+    config.json
+    pytorch_model.bin    sha256 bdefc7b5bf4b548d347e6bcbe3ab1a0ff4370047211ae9e56c9e53dfb1f78033
+  revisão (refs/pr/3):  b6e4c4143a549ac9cf16ee2ea222ab01959d9e04
+    model.safetensors    sha256 d33e9783a2a08b3f3fdaaaa1285ac09583cfc9d71cd074b2229e54ce5751f083
+
+Os modelos foram pedidos sem revisão fixa, isto é, pela revisão principal (refs/main).
+A biblioteca transformers baixou também, por conta própria, a conversão dos mesmos pesos
+para o formato safetensors, publicada no pedido de alteração nº 3 de cada repositório
+(refs/pr/3). O cache guarda os dois arquivos de pesos; a execução não registrou qual dos
+dois foi carregado. Os SHA-256 acima são os nomes dos arquivos no cache.

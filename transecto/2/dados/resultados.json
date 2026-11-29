@@ -1,0 +1,265 @@
+{
+ "modelo": "nvidia_segformer-b5-finetuned-ade-640-640",
+ "parametros": {
+  "bloco": 10,
+  "reamostragens": 2000,
+  "limiar_d": 0.25,
+  "par_m": 25.0,
+  "semente": 20261128
+ },
+ "n_trechos": 273,
+ "n_blocos": 30,
+ "H1 verde visível x NDVI": {
+  "rho": 0.927,
+  "ic95": [
+   0.873,
+   0.944
+  ],
+  "pearson": 0.923,
+  "n": 273
+ },
+ "H1_veredito": "replicada",
+ "   verde à frente (recorte da edição 1) x NDVI": {
+  "rho": 0.913,
+  "ic95": [
+   0.851,
+   0.933
+  ],
+  "pearson": 0.913,
+  "n": 273
+ },
+ "   verde visível x cobertura de copa (1 m)": {
+  "rho": 0.712,
+  "ic95": [
+   0.584,
+   0.789
+  ],
+  "pearson": 0.676,
+  "n": 273
+ },
+ "   NDVI x cobertura de copa (1 m)": {
+  "rho": 0.722,
+  "ic95": [
+   0.574,
+   0.811
+  ],
+  "pearson": 0.719,
+  "n": 273
+ },
+ "H2": {
+  "n_sat": 1,
+  "n_rua": 8,
+  "n_igual": 264,
+  "dif_mediana_dist_m": null,
+  "ic95": [
+   null,
+   null
+  ],
+  "veredito": "sem dados"
+ },
+ "H3 verde visível x temperatura de superfície": {
+  "rho": -0.653,
+  "ic95": [
+   -0.769,
+   -0.423
+  ],
+  "pearson": -0.716,
+  "n": 273
+ },
+ "H3 fator de visão do céu x temperatura": {
+  "rho": 0.497,
+  "ic95": [
+   0.256,
+   0.678
+  ],
+  "pearson": 0.561,
+  "n": 273
+ },
+ "   NDVI x temperatura": {
+  "rho": -0.663,
+  "ic95": [
+   -0.79,
+   -0.403
+  ],
+  "pearson": -0.723,
+  "n": 273
+ },
+ "H4 altitude x temperatura": {
+  "rho": -0.687,
+  "ic95": [
+   -0.801,
+   -0.466
+  ],
+  "pearson": -0.568,
+  "n": 273
+ },
+ "H4_parcial_verde_temp_dado_altitude": {
+  "rho": -0.354,
+  "ic95": [
+   -0.565,
+   -0.133
+  ]
+ },
+ "H5": {
+  "n_pares": 50,
+  "rua_verde": {
+   "icc": 0.846,
+   "vies": -0.0082,
+   "limites_concordancia": [
+    -0.1371,
+    0.1208
+   ]
+  },
+  "rua_svf": {
+   "icc": 0.476,
+   "vies": -0.035,
+   "limites_concordancia": [
+    -0.3001,
+    0.23
+   ]
+  },
+  "rua_edificacao": {
+   "icc": 0.87,
+   "vies": 0.0266,
+   "limites_concordancia": [
+    -0.0573,
+    0.1105
+   ]
+  },
+  "veredito": "repetível"
+ },
+ "H6_fotos_comuns": 294,
+ "H6": {
+  "modelo2": "nvidia_segformer-b5-finetuned-cityscapes-1024-1024",
+  "rho_entre_modelos": 0.988,
+  "dif_media": -0.0445,
+  "h1_modelo2": 0.896,
+  "veredito": "robusto"
+ },
+ "sombra_exploratoria": {
+  "sol_em_ceu": 0.492,
+  "sol_em_copa": 0.284,
+  "sol_em_edif": 0.223
+ },
+ "   (exploratório) sol atrás de copa x verde visível": {
+  "rho": 0.556,
+  "ic95": [
+   0.399,
+   0.676
+  ],
+  "pearson": 0.505,
+  "n": 273
+ },
+ "validacao": {
+  "nvidia_segformer-b5-finetuned-ade-640-640": {
+   "pontos": 1184,
+   "acerto_global": 0.916,
+   "ic95": [
+    0.898,
+    0.93
+   ],
+   "por_classe": {
+    "vegetacao": {
+     "sensibilidade": 0.957,
+     "ic95": [
+      0.929,
+      0.974
+     ],
+     "precisao": 0.897,
+     "n_humano": 326
+    },
+    "ceu": {
+     "sensibilidade": 0.981,
+     "ic95": [
+      0.961,
+      0.991
+     ],
+     "precisao": 0.955,
+     "n_humano": 364
+    },
+    "edificacao": {
+     "sensibilidade": 0.897,
+     "ic95": [
+      0.847,
+      0.931
+     ],
+     "precisao": 0.924,
+     "n_humano": 203
+    },
+    "via": {
+     "sensibilidade": 0.977,
+     "ic95": [
+      0.942,
+      0.991
+     ],
+     "precisao": 0.914,
+     "n_humano": 173
+    },
+    "arvore": {
+     "sensibilidade": 0.953,
+     "ic95": [
+      0.923,
+      0.972
+     ],
+     "precisao": 0.913,
+     "n_humano": 298
+    }
+   }
+  },
+  "nvidia_segformer-b5-finetuned-cityscapes-1024-1024": {
+   "pontos": 1184,
+   "acerto_global": 0.899,
+   "ic95": [
+    0.88,
+    0.915
+   ],
+   "por_classe": {
+    "vegetacao": {
+     "sensibilidade": 0.994,
+     "ic95": [
+      0.978,
+      0.998
+     ],
+     "precisao": 0.818,
+     "n_humano": 326
+    },
+    "ceu": {
+     "sensibilidade": 0.898,
+     "ic95": [
+      0.863,
+      0.925
+     ],
+     "precisao": 0.956,
+     "n_humano": 364
+    },
+    "edificacao": {
+     "sensibilidade": 0.837,
+     "ic95": [
+      0.78,
+      0.882
+     ],
+     "precisao": 0.96,
+     "n_humano": 203
+    },
+    "via": {
+     "sensibilidade": 0.971,
+     "ic95": [
+      0.934,
+      0.988
+     ],
+     "precisao": 0.933,
+     "n_humano": 173
+    },
+    "arvore": {
+     "sensibilidade": 0.997,
+     "ic95": [
+      0.981,
+      0.999
+     ],
+     "precisao": 0.827,
+     "n_humano": 298
+    }
+   }
+  }
+ }
+}
