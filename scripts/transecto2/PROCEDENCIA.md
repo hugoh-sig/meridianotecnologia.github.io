@@ -52,3 +52,8 @@ As revisões dos modelos do Hugging Face usadas na execução estão em `revisoe
 
 Os caminhos nos scripts (`~/mnt/2026-11-28`) são os do ambiente de trabalho; a variável
 `TRANSECTO_RAIZ` os substitui.
+
+## Vídeos (28/11/2026)
+
+- `transecto/2/video/abertura.mp4` (1280×720, 25 s, sem som) e as duas capas: gerados por `video2.py abertura`, com 375 fotos seguidas do segundo trecho, no recorte voltado para a frente, a partir das imagens já borradas. O responsável assistiu ao vídeo e o aprovou antes da publicação.
+- `video2.py subida` e `video2_volta.py` geram os vídeos verticais de divulgação, que não ficam no site.
