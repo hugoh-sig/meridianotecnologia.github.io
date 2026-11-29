@@ -53,3 +53,9 @@ Gerado em 26/11/2026. Complementa a Nota técnica 1 (`/notas/transecto-bh/`).
 Não reprocessa imagens. Deriva apenas: declividade (diferença de altitude entre os trechos
 vizinhos, dividida pela distância entre eles) e postos (1 = maior valor) de verde visível,
 NDVI, cobertura de copa e temperatura de superfície. Só biblioteca padrão do Python.
+
+## Vídeos verticais (27/11/2026)
+`vertical1.py` a `vertical4.py` montam vídeos 1080x1920 para redes sociais a partir das imagens
+já borradas, das máscaras, de `transecto/dados/fichas.json`, da camada de altura das árvores e
+dos parques municipais (IDE-BHGEO). Dependem de Pillow, ffmpeg e da fonte Lato; os caminhos de
+entrada apontam para a pasta de trabalho local. Os vídeos não são versionados.
