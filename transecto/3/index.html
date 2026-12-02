@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transecto BH 3: a mesma rua, duas posições da câmera · Meridiano Tecnologia</title>
+<meta name="description" content="O percurso da primeira edição refeito com a câmera 360° no teto do veículo. As duas posições ordenam os trechos quase do mesmo jeito: correlação de 0,91.">
+<meta property="og:title" content="Transecto BH 3: a mesma rua, duas posições da câmera">
+<meta property="og:description" content="O mesmo percurso medido com a câmera em duas posições, em dois dias, trecho a trecho.">
+<meta property="og:image" content="https://meridianotecnologia.com.br/assets/img/og.jpg">
+<meta property="og:url" content="https://meridianotecnologia.com.br/transecto/3/">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+:root{--fundo:#fafafa;--texto:#111816;--verde:#1B4D3E;--escuro:#14211c;--painel:#1b2b25;--linha:#2c4038;--claro:#e8efeb;--suave:#9fb3aa;--c-teto:#7ac96e;--c-para:#d6e278;--c-ndvi:#5bbfb0;--marca:#ff5a3c}
+*{box-sizing:border-box}
+main{max-width:none;padding-inline:0;padding-bottom:0}
+header,footer{max-width:1280px}
+.t-intro{max-width:1280px;margin:0 auto;padding:24px 24px 16px}
+.t-intro p.sobre{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--verde)}
+.t-intro h1{margin:0 0 16px;font-size:clamp(28px,4vw,44px);line-height:1.15;font-weight:700;color:var(--verde);max-width:22ch}
+.t-intro p.lead{margin:0;max-width:62ch;font-size:19px}
+.palco{background:var(--escuro);color:var(--claro);margin-top:24px}
+.palco-in{max-width:1280px;margin:0 auto;padding:24px}
+.barra{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.barra button{font:inherit;font-weight:600;background:var(--painel);color:var(--claro);border:1px solid var(--linha);border-radius:6px;padding:8px 14px;cursor:pointer;min-height:44px}
+.barra button:hover{border-color:var(--suave)}
+.barra button[aria-pressed="true"]{background:var(--c-teto);color:#10201a;border-color:var(--c-teto)}
+.barra input[type=range]{flex:1 1 220px;min-width:160px;accent-color:var(--c-teto)}
+.barra output{font-variant-numeric:tabular-nums;color:var(--suave);min-width:11ch}
+.cam{margin:0 0 16px;min-width:0}
+.duas>*{min-width:0}
+.cam figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px;font-size:15px}
+.cam figcaption b{font-size:17px}
+.cam figcaption .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.cam.para .v{color:var(--c-para)} .cam.teto .v{color:var(--c-teto)}
+.quadro{background:#0c1512;border:1px solid var(--linha);border-radius:6px;overflow:hidden}
+.quadro img{display:block;width:100%;height:auto}
+.rolo{overflow-x:auto;overscroll-behavior-x:contain}
+.rolo img{width:auto;height:clamp(220px,34vw,380px);max-width:none}
+.dica{margin:6px 0 0;font-size:13px;color:var(--suave)}
+.duas{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:960px){.duas{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.graf{background:var(--painel);border:1px solid var(--linha);border-radius:6px;padding:14px}
+.graf h2{margin:0 0 4px;font-size:16px;color:var(--claro)}
+.graf p{margin:0 0 8px;font-size:13px;color:var(--suave)}
+.graf svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.graf svg text{fill:var(--suave);font-size:11px;font-family:inherit}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--suave);margin-top:6px}
+.leg i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.ficha div{background:var(--painel);border:1px solid var(--linha);border-radius:6px;padding:10px 12px}
+.ficha b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.ficha span{font-size:13px;color:var(--suave)}
+.texto{max-width:760px;margin:0 auto;padding:40px 24px}
+.texto h2{color:var(--verde);font-size:26px;margin:40px 0 12px}
+.texto h2:first-child{margin-top:0}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:1280px;margin:0 auto;padding:32px 24px 0}
+.numeros div{border-top:3px solid var(--verde);padding-top:10px}
+.numeros b{display:block;font-size:40px;line-height:1.1;color:var(--verde);font-variant-numeric:tabular-nums}
+.numeros span{font-size:15px}
+table.res{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+table.res th,table.res td{text-align:left;padding:8px 10px;border-bottom:1px solid #d6dedb;vertical-align:top}
+table.res td.n{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="/">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-34,38 V-38 C-29,-12 -15,4 0,14 C15,4 29,-12 34,-38 V38" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="0" cy="31" r="7.5" fill="currentColor"/></svg>
+    <span>MERIDIANO TECNOLOGIA</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="/#edicoes" aria-current="page">Transecto BH</a>
+    <a href="/notas/transecto-bh-2/">Nota técnica</a>
+    <a href="/sobre.html">Sobre</a>
+    <a href="/#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+<div class="t-intro">
+  <p class="sobre">Transecto BH · edição 3 · coleta de 1º/12/2026 · <a href="/transecto/">ver a edição 1</a> · <a href="/transecto/2/">ver a edição 2</a></p>
+  <h1>A mesma rua, duas posições da câmera</h1>
+  <p class="lead">Voltamos ao percurso da primeira edição com a mesma câmera 360°, agora no teto do veículo em vez de atrás do para-brisa, em outro dia e em outro horário. A pergunta era se a posição nova mede melhor. A resposta foi outra: as duas medem quase a mesma coisa, e isso diz mais sobre o método do que sobre a montagem.</p>
+</div>
+
+<div class="palco"><div class="palco-in">
+  <div class="barra">
+    <button id="b-ant" aria-label="Trecho anterior">◀</button>
+    <button id="b-prox" aria-label="Próximo trecho">▶</button>
+    <button id="b-play" aria-pressed="false">Percorrer</button>
+    <input id="faixa" type="range" min="0" max="0" value="0" step="1" aria-label="Trecho do percurso">
+    <output id="pos" for="faixa"></output>
+  </div>
+  <div class="duas">
+    <figure class="cam para">
+      <figcaption><span><b>Atrás do para-brisa</b> · 26/11, <span id="h1"></span></span><span><span class="v" id="v1"></span> de verde na vista</span></figcaption>
+      <div class="quadro"><img id="im1" alt="" width="1600" height="861"></div>
+      <p class="dica">Edição 1, trecho <span id="s1"></span>. Dali a câmera só aproveita o que está à frente.</p>
+    </figure>
+    <figure class="cam teto">
+      <figcaption><span><b>No teto, com a vista completa</b> · 1º/12, <span id="h3"></span></span><span><span class="v" id="v3"></span> de verde na vista</span></figcaption>
+      <div class="quadro rolo" id="rolo" tabindex="0" aria-label="Imagem de 360 graus; role para os lados"><img id="im3" alt="" width="3072" height="683"></div>
+      <p class="dica">Edição 3, trecho <span id="s3"></span>. Role a imagem para os lados: são 360°. No recorte só para a frente, o verde é <span id="vf3"></span>.</p>
+    </figure>
+  </div>
+  <div class="duas" style="margin-top:8px">
+    <div class="graf">
+      <h2>Cada ponto é um trecho</h2>
+      <p>Na horizontal, o verde visto do para-brisa; na vertical, o visto do teto. Toque num ponto para ir ao trecho.</p>
+      <svg id="disp" viewBox="0 0 320 320" role="img" aria-label="Gráfico de dispersão: verde medido nas duas posições da câmera em 76 trechos"></svg>
+    </div>
+    <div class="graf">
+      <h2>Ao longo do percurso</h2>
+      <p>As duas posições e o satélite, trecho a trecho. Toque para escolher um trecho.</p>
+      <svg id="perf" viewBox="0 0 640 260" role="img" aria-label="Verde das duas posições da câmera e índice de vegetação do satélite ao longo de 76 trechos"></svg>
+      <div class="leg"><span><i style="background:var(--c-para)"></i>para-brisa (26/11)</span><span><i style="background:var(--c-teto)"></i>teto (1º/12)</span><span><i style="background:var(--c-ndvi)"></i>satélite (NDVI, em escala própria)</span></div>
+      <div class="ficha"><div><b id="f-ndvi"></b><span>NDVI do satélite</span></div><div><b id="f-lst"></b><span>temperatura de superfície</span></div><div><b id="f-dif"></b><span>teto menos para-brisa</span></div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="numeros">
+  <div><b>0,91</b><span>de correlação entre o verde medido nas duas posições, em 76 trechos</span></div>
+  <div><b>0,81</b><span>entre o verde visto do teto e o do satélite neste percurso</span></div>
+  <div><b>89%</b><span>de acerto do modelo em 624 pontos conferidos à mão</span></div>
+</div>
+
+<div class="texto">
+  <h2>O que perguntamos</h2>
+  <p>Na primeira edição, com a câmera atrás do para-brisa, o verde visto da rua acompanhou o do satélite com correlação de 0,78. Na segunda, com a mesma câmera no teto, a vista completa de 360° e outro percurso, foi 0,93. Mudaram duas coisas ao mesmo tempo, e não dava para saber qual delas pesou. Esta coleta muda uma só: o percurso é o da edição 1, a montagem é a da edição 2. A câmera é a mesma nas três.</p>
+  <p>O protocolo foi escrito antes de qualquer medida, com a previsão de que a câmera no teto se sairia melhor.</p>
+
+  <h2>O que encontramos</h2>
+  <table class="res">
+    <tr><th>Pergunta</th><th>Resultado</th></tr>
+    <tr><td>O verde da rua acompanha o do satélite?</td><td class="n">Sim: 0,81 (de 0,61 a 0,86), em 79 trechos</td></tr>
+    <tr><td>No mesmo percurso, o teto é melhor que o para-brisa?</td><td class="n">Não dá para distinguir: diferença de +0,06 (de −0,06 a 0,19)</td></tr>
+    <tr><td>As duas posições ordenam os trechos do mesmo jeito?</td><td class="n">Sim: 0,91 (de 0,82 a 0,94)</td></tr>
+    <tr><td>Os trechos em que rua e satélite discordavam passam a concordar?</td><td class="n">Não: eram 15, são 14</td></tr>
+  </table>
+  <p><strong>A previsão não se confirmou.</strong> Nos mesmos trechos, a correlação com o satélite foi de 0,80 com a câmera no teto e 0,74 com a câmera no para-brisa. A diferença é pequena e o intervalo de 95% inclui zero: não dá para dizer que uma posição é melhor que a outra. O 0,93 da segunda edição veio do percurso dela, mais longo e com mais contraste entre a serra arborizada e o centro, e não da montagem.</p>
+  <p><strong>As duas posições concordam.</strong> Em dois dias, dois horários e duas posições, o verde medido ordena os trechos quase do mesmo jeito (0,91). A câmera no teto vê menos verde em valor absoluto, 20% em média contra 26% do para-brisa, porque a vista completa inclui mais céu e mais pista. Quem compara valores entre coletas precisa manter a mesma posição; quem compara trechos entre si pode usar qualquer uma.</p>
+  <p><strong>Os desacordos não vêm da posição da câmera.</strong> Dos 15 trechos em que rua e satélite discordavam na primeira edição, 7 passaram a concordar. Mas 6 dos que concordavam passaram a discordar. O total quase não muda. Os desacordos trocam de lugar, o que aponta para o que cada instrumento enxerga, e não para um erro de medida.</p>
+
+  <h2>Limites</h2>
+  <ul>
+    <li>São 76 pares de trechos. Os intervalos são largos, e uma diferença pequena entre as posições pode existir sem aparecer aqui.</li>
+    <li>As duas coletas diferem também em dia e hora: a primeira no começo da tarde, esta de manhã, com trânsito parado em metade do tempo.</li>
+    <li>No teto, a câmera foi montada virada para trás; cada foto foi girada 180° antes da medida, sem perda.</li>
+    <li>Uma borda do veículo escapou da máscara e ocupa cerca de 3% da vista. A análise repetida com a máscara estendida dá as mesmas conclusões.</li>
+    <li>O céu estava parcialmente nublado, e a sombra não foi avaliada.</li>
+  </ul>
+
+  <h2>Dados e método</h2>
+  <p>O método é o da <a href="/notas/transecto-bh-2/">Nota técnica 2</a>, com o mesmo modelo e os mesmos trechos de 50 metros. Rostos e placas foram borrados e todas as imagens passaram por revisão humana.</p>
+  <ul>
+    <li><a href="dados/pares.csv">Tabela dos trechos</a>, com as medidas das duas posições e do satélite (CSV)</li>
+    <li><a href="dados/resultados.json">Resultados e intervalos</a> (JSON)</li>
+    <li><a href="dados/PROTOCOLO.md">Protocolo</a>, escrito antes das medidas, com a emenda datada</li>
+    <li><a href="dados/validacao_pontos.csv">Pontos da validação</a> e <a href="dados/validacao_respostas.csv">respostas</a> (CSV)</li>
+  </ul>
+</div>
+</main>
+
+<footer>
+  <p>Meridiano Tecnologia · Belo Horizonte, MG · 2026</p>
+  <p><a href="https://wa.me/5531975097001">WhatsApp (31) 9 7509-7001</a> · <a href="mailto:hugo@meridianotecnologia.com.br">hugo@meridianotecnologia.com.br</a></p>
+  <p><a href="/privacidade.html">Privacidade</a></p>
+</footer>
+
+<script>
+(function(){
+var P=[{"s3":0,"s1":4,"f3":"GSAA8199","f1":"GSAB5214","v3":0.0572,"vf3":0.0562,"v1":0.1095,"ndvi":0.0712,"lst":32.433,"h3":"08:43","h1":"13:37"},{"s3":1,"s1":5,"f3":"GSAA8224","f1":"GSAB5217","v3":0.0296,"vf3":0.0196,"v1":0.0431,"ndvi":0.0568,"lst":32.577,"h3":"08:44","h1":"13:38"},{"s3":2,"s1":6,"f3":"GSAA8238","f1":"GSAB5219","v3":0.0334,"vf3":0.0364,"v1":0.0178,"ndvi":0.0661,"lst":32.733,"h3":"08:44","h1":"13:38"},{"s3":3,"s1":7,"f3":"GSAA8267","f1":"GSAB5222","v3":0.0428,"vf3":0.0599,"v1":0.0507,"ndvi":0.1366,"lst":32.771,"h3":"08:46","h1":"13:38"},{"s3":4,"s1":8,"f3":"GSAA8271","f1":"GSAB5224","v3":0.0084,"vf3":0.0049,"v1":0.1021,"ndvi":0.1533,"lst":32.858,"h3":"08:46","h1":"13:38"},{"s3":5,"s1":9,"f3":"GSAA8281","f1":"GSAB5226","v3":0.0,"vf3":0.0,"v1":0.2915,"ndvi":0.1296,"lst":32.968,"h3":"08:46","h1":"13:38"},{"s3":9,"s1":10,"f3":"GSAA8340","f1":"GSAB5228","v3":0.0279,"vf3":0.0324,"v1":0.1081,"ndvi":0.0775,"lst":31.731,"h3":"08:47","h1":"13:38"},{"s3":10,"s1":11,"f3":"GSAA8354","f1":"GSAB5230","v3":0.0983,"vf3":0.1827,"v1":0.1629,"ndvi":0.257,"lst":31.227,"h3":"08:49","h1":"13:38"},{"s3":11,"s1":12,"f3":"GSAA8382","f1":"GSAB5232","v3":0.2771,"vf3":0.3523,"v1":0.4061,"ndvi":0.49,"lst":30.559,"h3":"08:49","h1":"13:38"},{"s3":12,"s1":13,"f3":"GSAA8404","f1":"GSAB5234","v3":0.4027,"vf3":0.442,"v1":0.6867,"ndvi":0.5672,"lst":29.874,"h3":"08:50","h1":"13:38"},{"s3":13,"s1":14,"f3":"GSAB8423","f1":"GSAB5235","v3":0.4402,"vf3":0.4637,"v1":0.5524,"ndvi":0.5787,"lst":29.232,"h3":"08:52","h1":"13:38"},{"s3":14,"s1":15,"f3":"GSAB8435","f1":"GSAB5237","v3":0.4018,"vf3":0.3993,"v1":0.5697,"ndvi":0.5454,"lst":29.096,"h3":"08:52","h1":"13:38"},{"s3":15,"s1":16,"f3":"GSAB8440","f1":"GSAB5238","v3":0.392,"vf3":0.4131,"v1":0.4529,"ndvi":0.5478,"lst":29.448,"h3":"08:52","h1":"13:38"},{"s3":16,"s1":17,"f3":"GSAB8453","f1":"GSAB5240","v3":0.3532,"vf3":0.3076,"v1":0.416,"ndvi":0.5117,"lst":29.701,"h3":"08:53","h1":"13:38"},{"s3":17,"s1":18,"f3":"GSAB8467","f1":"GSAB5242","v3":0.2354,"vf3":0.2317,"v1":0.3507,"ndvi":0.4419,"lst":29.707,"h3":"08:53","h1":"13:38"},{"s3":18,"s1":19,"f3":"GSAB8473","f1":"GSAB5244","v3":0.2666,"vf3":0.3117,"v1":0.3402,"ndvi":0.4301,"lst":29.805,"h3":"08:54","h1":"13:38"},{"s3":19,"s1":20,"f3":"GSAB8497","f1":"GSAB5246","v3":0.3039,"vf3":0.2935,"v1":0.327,"ndvi":0.3934,"lst":29.914,"h3":"08:54","h1":"13:39"},{"s3":20,"s1":21,"f3":"GSAB8502","f1":"GSAB5261","v3":0.2654,"vf3":0.1638,"v1":0.2557,"ndvi":0.3183,"lst":30.355,"h3":"08:55","h1":"13:39"},{"s3":21,"s1":22,"f3":"GSAB8507","f1":"GSAB5265","v3":0.1107,"vf3":0.0453,"v1":0.0566,"ndvi":0.2028,"lst":30.953,"h3":"08:55","h1":"13:39"},{"s3":22,"s1":23,"f3":"GSAB8521","f1":"GSAB5269","v3":0.0753,"vf3":0.0315,"v1":0.0299,"ndvi":0.0857,"lst":31.535,"h3":"08:55","h1":"13:39"},{"s3":23,"s1":24,"f3":"GSAB8531","f1":"GSAB5285","v3":0.0632,"vf3":0.0363,"v1":0.0399,"ndvi":0.0432,"lst":32.223,"h3":"08:56","h1":"13:40"},{"s3":24,"s1":25,"f3":"GSAB8539","f1":"GSAB5292","v3":0.0662,"vf3":0.043,"v1":0.0653,"ndvi":0.0519,"lst":32.93,"h3":"08:56","h1":"13:40"},{"s3":25,"s1":26,"f3":"GSAB8552","f1":"GSAB5295","v3":0.0205,"vf3":0.0039,"v1":0.0088,"ndvi":0.0482,"lst":33.328,"h3":"08:56","h1":"13:40"},{"s3":26,"s1":27,"f3":"GSAB8557","f1":"GSAB5301","v3":0.0236,"vf3":0.0258,"v1":0.0238,"ndvi":0.0483,"lst":33.728,"h3":"08:57","h1":"13:40"},{"s3":27,"s1":28,"f3":"GSAB8568","f1":"GSAB5313","v3":0.0594,"vf3":0.086,"v1":0.0947,"ndvi":0.0774,"lst":33.6,"h3":"08:57","h1":"13:41"},{"s3":28,"s1":29,"f3":"GSAB8579","f1":"GSAB5321","v3":0.1653,"vf3":0.2415,"v1":0.2807,"ndvi":0.1585,"lst":32.638,"h3":"08:57","h1":"13:41"},{"s3":29,"s1":30,"f3":"GSAB8584","f1":"GSAB5325","v3":0.3918,"vf3":0.463,"v1":0.5388,"ndvi":0.2131,"lst":31.613,"h3":"08:58","h1":"13:41"},{"s3":30,"s1":31,"f3":"GSAB8604","f1":"GSAB5352","v3":0.2802,"vf3":0.2549,"v1":0.2788,"ndvi":0.1592,"lst":31.383,"h3":"08:58","h1":"13:42"},{"s3":31,"s1":32,"f3":"GSAB8609","f1":"GSAB5355","v3":0.1521,"vf3":0.2517,"v1":0.2408,"ndvi":0.1396,"lst":31.405,"h3":"08:58","h1":"13:42"},{"s3":32,"s1":33,"f3":"GSAB8615","f1":"GSAB5358","v3":0.3268,"vf3":0.3967,"v1":0.357,"ndvi":0.2365,"lst":30.982,"h3":"08:59","h1":"13:42"},{"s3":33,"s1":34,"f3":"GSAB8622","f1":"GSAB5360","v3":0.3611,"vf3":0.4503,"v1":0.5006,"ndvi":0.2793,"lst":30.438,"h3":"08:59","h1":"13:43"},{"s3":34,"s1":35,"f3":"GSAB8641","f1":"GSAB5364","v3":0.2796,"vf3":0.2908,"v1":0.371,"ndvi":0.2123,"lst":30.351,"h3":"08:59","h1":"13:43"},{"s3":35,"s1":36,"f3":"GSAB8651","f1":"GSAB5386","v3":0.1497,"vf3":0.1203,"v1":0.1544,"ndvi":0.1477,"lst":31.04,"h3":"09:00","h1":"13:43"},{"s3":36,"s1":37,"f3":"GSAB8655","f1":"GSAB5391","v3":0.1682,"vf3":0.2435,"v1":0.2344,"ndvi":0.1999,"lst":31.778,"h3":"09:00","h1":"13:44"},{"s3":37,"s1":38,"f3":"GSAB8659","f1":"GSAB5395","v3":0.1623,"vf3":0.157,"v1":0.1705,"ndvi":0.2462,"lst":31.799,"h3":"09:00","h1":"13:44"},{"s3":38,"s1":39,"f3":"GSAB8663","f1":"GSAB5398","v3":0.2236,"vf3":0.2853,"v1":0.2392,"ndvi":0.2729,"lst":31.536,"h3":"09:00","h1":"13:44"},{"s3":39,"s1":40,"f3":"GSAB8681","f1":"GSAB5400","v3":0.3283,"vf3":0.3852,"v1":0.4435,"ndvi":0.3239,"lst":31.523,"h3":"09:01","h1":"13:44"},{"s3":40,"s1":41,"f3":"GSAB8695","f1":"GSAB5403","v3":0.128,"vf3":0.0846,"v1":0.1461,"ndvi":0.286,"lst":31.79,"h3":"09:01","h1":"13:44"},{"s3":41,"s1":42,"f3":"GSAB8700","f1":"GSAB5437","v3":0.252,"vf3":0.2887,"v1":0.3976,"ndvi":0.1828,"lst":32.625,"h3":"09:02","h1":"13:45"},{"s3":42,"s1":43,"f3":"GSAB8703","f1":"GSAB5440","v3":0.1461,"vf3":0.1574,"v1":0.233,"ndvi":0.1384,"lst":33.522,"h3":"09:02","h1":"13:45"},{"s3":43,"s1":44,"f3":"GSAB8706","f1":"GSAB5445","v3":0.272,"vf3":0.2793,"v1":0.4058,"ndvi":0.142,"lst":33.544,"h3":"09:02","h1":"13:46"},{"s3":44,"s1":45,"f3":"GSAB8708","f1":"GSAB5447","v3":0.2072,"vf3":0.2067,"v1":0.2277,"ndvi":0.158,"lst":32.564,"h3":"09:02","h1":"13:46"},{"s3":45,"s1":46,"f3":"GSAB8710","f1":"GSAB5449","v3":0.1937,"vf3":0.1957,"v1":0.1851,"ndvi":0.1234,"lst":30.76,"h3":"09:02","h1":"13:46"},{"s3":46,"s1":47,"f3":"GSAB8713","f1":"GSAB5451","v3":0.0431,"vf3":0.0503,"v1":0.1336,"ndvi":0.1306,"lst":29.594,"h3":"09:02","h1":"13:46"},{"s3":47,"s1":48,"f3":"GSAB8715","f1":"GSAB5453","v3":0.1612,"vf3":0.2045,"v1":0.1769,"ndvi":0.1424,"lst":29.314,"h3":"09:02","h1":"13:46"},{"s3":48,"s1":49,"f3":"GSAB8717","f1":"GSAB5456","v3":0.1629,"vf3":0.1683,"v1":0.2186,"ndvi":0.1928,"lst":29.64,"h3":"09:02","h1":"13:46"},{"s3":49,"s1":50,"f3":"GSAB8727","f1":"GSAB5461","v3":0.2511,"vf3":0.2746,"v1":0.3501,"ndvi":0.2366,"lst":30.07,"h3":"09:03","h1":"13:46"},{"s3":50,"s1":51,"f3":"GSAB8744","f1":"GSAB5485","v3":0.1306,"vf3":0.1075,"v1":0.1467,"ndvi":0.2093,"lst":30.171,"h3":"09:03","h1":"13:47"},{"s3":51,"s1":52,"f3":"GSAB8749","f1":"GSAB5490","v3":0.1957,"vf3":0.2707,"v1":0.2894,"ndvi":0.1922,"lst":29.831,"h3":"09:04","h1":"13:47"},{"s3":52,"s1":53,"f3":"GSAB8753","f1":"GSAB5493","v3":0.2816,"vf3":0.3829,"v1":0.3509,"ndvi":0.1896,"lst":29.261,"h3":"09:04","h1":"13:47"},{"s3":53,"s1":54,"f3":"GSAB8757","f1":"GSAB5496","v3":0.2278,"vf3":0.2489,"v1":0.3031,"ndvi":0.1811,"lst":29.138,"h3":"09:04","h1":"13:47"},{"s3":54,"s1":55,"f3":"GSAB8768","f1":"GSAB5499","v3":0.2434,"vf3":0.3024,"v1":0.3602,"ndvi":0.288,"lst":29.355,"h3":"09:04","h1":"13:47"},{"s3":55,"s1":56,"f3":"GSAB8791","f1":"GSAB5502","v3":0.2926,"vf3":0.3192,"v1":0.3782,"ndvi":0.3998,"lst":29.426,"h3":"09:05","h1":"13:48"},{"s3":56,"s1":57,"f3":"GSAB8824","f1":"GSAB5522","v3":0.2307,"vf3":0.1715,"v1":0.3314,"ndvi":0.2735,"lst":29.37,"h3":"09:06","h1":"13:48"},{"s3":57,"s1":59,"f3":"GSAB8828","f1":"GSAB5530","v3":0.2006,"vf3":0.248,"v1":0.3897,"ndvi":0.2297,"lst":29.739,"h3":"09:07","h1":"13:49"},{"s3":58,"s1":60,"f3":"GSAB8832","f1":"GSAB5533","v3":0.2862,"vf3":0.3637,"v1":0.3176,"ndvi":0.2259,"lst":30.078,"h3":"09:07","h1":"13:49"},{"s3":59,"s1":61,"f3":"GSAB8847","f1":"GSAB5548","v3":0.2154,"vf3":0.2562,"v1":0.2242,"ndvi":0.27,"lst":29.888,"h3":"09:07","h1":"13:49"},{"s3":60,"s1":62,"f3":"GSAB8851","f1":"GSAB5551","v3":0.1806,"vf3":0.1695,"v1":0.1536,"ndvi":0.3186,"lst":29.628,"h3":"09:07","h1":"13:49"},{"s3":61,"s1":63,"f3":"GSAB8854","f1":"GSAB5553","v3":0.1622,"vf3":0.1759,"v1":0.149,"ndvi":0.3217,"lst":30.039,"h3":"09:08","h1":"13:49"},{"s3":62,"s1":64,"f3":"GSAB8856","f1":"GSAB5555","v3":0.1245,"vf3":0.0734,"v1":0.0486,"ndvi":0.212,"lst":31.334,"h3":"09:08","h1":"13:50"},{"s3":63,"s1":65,"f3":"GSAB8858","f1":"GSAB5557","v3":0.0625,"vf3":0.021,"v1":0.0165,"ndvi":0.0906,"lst":32.914,"h3":"09:08","h1":"13:50"},{"s3":64,"s1":66,"f3":"GSAB8859","f1":"GSAB5559","v3":0.0417,"vf3":0.0405,"v1":0.0557,"ndvi":0.0778,"lst":33.764,"h3":"09:08","h1":"13:50"},{"s3":65,"s1":67,"f3":"GSAB8861","f1":"GSAB5560","v3":0.0364,"vf3":0.0363,"v1":0.0348,"ndvi":0.097,"lst":33.935,"h3":"09:08","h1":"13:50"},{"s3":66,"s1":68,"f3":"GSAB8865","f1":"GSAB5562","v3":0.0293,"vf3":0.0398,"v1":0.0338,"ndvi":0.1566,"lst":33.456,"h3":"09:08","h1":"13:50"},{"s3":67,"s1":69,"f3":"GSAB8873","f1":"GSAB5566","v3":0.0416,"vf3":0.0664,"v1":0.0994,"ndvi":0.1876,"lst":32.398,"h3":"09:08","h1":"13:50"},{"s3":68,"s1":70,"f3":"GSAB8876","f1":"GSAB5576","v3":0.2028,"vf3":0.3087,"v1":0.3971,"ndvi":0.2335,"lst":31.083,"h3":"09:08","h1":"13:50"},{"s3":69,"s1":71,"f3":"GSAB8879","f1":"GSAB5578","v3":0.2893,"vf3":0.3528,"v1":0.4143,"ndvi":0.3035,"lst":30.328,"h3":"09:08","h1":"13:50"},{"s3":70,"s1":72,"f3":"GSAB8881","f1":"GSAB5580","v3":0.2498,"vf3":0.3031,"v1":0.4205,"ndvi":0.3387,"lst":30.06,"h3":"09:08","h1":"13:50"},{"s3":71,"s1":73,"f3":"GSAB8883","f1":"GSAB5583","v3":0.39,"vf3":0.4135,"v1":0.4882,"ndvi":0.3705,"lst":30.153,"h3":"09:09","h1":"13:50"},{"s3":72,"s1":74,"f3":"GSAB8888","f1":"GSAB5587","v3":0.322,"vf3":0.3356,"v1":0.355,"ndvi":0.311,"lst":30.484,"h3":"09:09","h1":"13:51"},{"s3":73,"s1":75,"f3":"GSAB8896","f1":"GSAB5604","v3":0.2364,"vf3":0.3052,"v1":0.3383,"ndvi":0.3231,"lst":30.77,"h3":"09:09","h1":"13:51"},{"s3":74,"s1":76,"f3":"GSAB8899","f1":"GSAB5607","v3":0.3723,"vf3":0.3898,"v1":0.4639,"ndvi":0.3443,"lst":30.978,"h3":"09:09","h1":"13:51"},{"s3":75,"s1":77,"f3":"GSAB8901","f1":"GSAB5609","v3":0.3219,"vf3":0.3531,"v1":0.3959,"ndvi":0.3111,"lst":31.24,"h3":"09:09","h1":"13:51"},{"s3":76,"s1":78,"f3":"GSAB8903","f1":"GSAB5611","v3":0.339,"vf3":0.3367,"v1":0.3685,"ndvi":0.3382,"lst":31.648,"h3":"09:09","h1":"13:52"},{"s3":77,"s1":79,"f3":"GSAB8905","f1":"GSAB5613","v3":0.3911,"vf3":0.4067,"v1":0.4448,"ndvi":0.3389,"lst":31.878,"h3":"09:09","h1":"13:52"},{"s3":78,"s1":80,"f3":"GSAB8910","f1":"GSAB5615","v3":0.2835,"vf3":0.3227,"v1":0.3887,"ndvi":0.2616,"lst":32.026,"h3":"09:09","h1":"13:52"}], $=function(i){return document.getElementById(i)}, i=0, toca=null, NS="http://www.w3.org/2000/svg";
+function pc(v){return Math.round(v*100)+"%"}
+function nv(v,c){return v.toFixed(c).replace(".",",")}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+var mx=0;P.forEach(function(p){mx=Math.max(mx,p.v1,p.v3)});mx=Math.ceil(mx*10)/10;
+// dispersão
+var D=$("disp"),dx=function(v){return 40+v/mx*265},dy=function(v){return 285-v/mx*265};
+el("line",{x1:40,y1:285,x2:305,y2:285,stroke:"#2c4038"},D);el("line",{x1:40,y1:20,x2:40,y2:285,stroke:"#2c4038"},D);
+el("line",{x1:dx(0),y1:dy(0),x2:dx(mx),y2:dy(mx),stroke:"#2c4038","stroke-dasharray":"4 4"},D);
+[0,mx/2,mx].forEach(function(v){el("text",{x:dx(v),y:302,"text-anchor":"middle"},D).textContent=pc(v);el("text",{x:34,y:dy(v)+4,"text-anchor":"end"},D).textContent=pc(v)});
+el("text",{x:172,y:316,"text-anchor":"middle"},D).textContent="para-brisa";el("text",{x:46,y:14},D).textContent="teto ↑";
+var pts=P.map(function(p,k){var c=el("circle",{cx:dx(p.v1),cy:dy(p.v3),r:5,fill:"#7ac96e","fill-opacity":.55,style:"cursor:pointer"},D);c.addEventListener("click",function(){parar();ir(k)});return c});
+var sel=el("circle",{r:9,fill:"none",stroke:"#ff5a3c","stroke-width":3},D);
+// perfil
+var F=$("perf"),n=P.length,fx=function(k){return 30+k/(n-1)*600},fy=function(v){return 235-v/mx*210},nmx=0;P.forEach(function(p){nmx=Math.max(nmx,p.ndvi)});
+el("line",{x1:30,y1:235,x2:630,y2:235,stroke:"#2c4038"},F);
+[0,mx/2,mx].forEach(function(v){el("text",{x:26,y:fy(v)+4,"text-anchor":"end"},F).textContent=pc(v)});
+function linha(f,cor,w){el("polyline",{points:P.map(function(p,k){return fx(k)+","+f(p)}).join(" "),fill:"none",stroke:cor,"stroke-width":w,"stroke-linejoin":"round"},F)}
+linha(function(p){return 235-p.ndvi/nmx*210},"#5bbfb0",1.5);linha(function(p){return fy(p.v1)},"#d6e278",2.5);linha(function(p){return fy(p.v3)},"#7ac96e",2.5);
+var cur=el("line",{y1:20,y2:235,stroke:"#ff5a3c","stroke-width":2},F);
+el("text",{x:30,y:252},F).textContent="início";el("text",{x:630,y:252,"text-anchor":"end"},F).textContent="fim do percurso";
+F.addEventListener("click",function(e){var r=F.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*640;parar();ir(Math.max(0,Math.min(n-1,Math.round((x-30)/600*(n-1)))))});
+function ir(k){i=k;var p=P[k];$("faixa").value=k;$("pos").textContent="par "+(k+1)+" de "+n;
+  $("im1").src="/transecto/img/"+p.f1+".jpg";$("im1").alt="Rua de Belo Horizonte vista de dentro do veículo, trecho "+p.s1+" da edição 1";
+  var im3=$("im3");im3.onload=function(){var r=$("rolo");r.scrollLeft=(im3.clientWidth-r.clientWidth)/2};im3.src="img/"+p.f3+".jpg";im3.alt="Vista de 360 graus da mesma rua, do teto do veículo, trecho "+p.s3+" da edição 3";
+  $("v1").textContent=pc(p.v1);$("v3").textContent=pc(p.v3);$("vf3").textContent=pc(p.vf3);$("s1").textContent=p.s1;$("s3").textContent=p.s3;$("h1").textContent=p.h1;$("h3").textContent=p.h3;
+  $("f-ndvi").textContent=nv(p.ndvi,2);$("f-lst").textContent=nv(p.lst,1)+" °C";var df=Math.round((p.v3-p.v1)*100);$("f-dif").textContent=(df>0?"+":df<0?"−":"")+Math.abs(df)+" p.p.";
+  sel.setAttribute("cx",dx(p.v1));sel.setAttribute("cy",dy(p.v3));cur.setAttribute("x1",fx(k));cur.setAttribute("x2",fx(k));
+  pts.forEach(function(c,j){c.setAttribute("fill-opacity",j===k?1:.55)})}
+function parar(){if(toca){clearInterval(toca);toca=null;$("b-play").setAttribute("aria-pressed","false");$("b-play").textContent="Percorrer"}}
+$("faixa").max=n-1;$("faixa").addEventListener("input",function(){parar();ir(+this.value)});
+$("b-ant").addEventListener("click",function(){parar();ir((i+n-1)%n)});$("b-prox").addEventListener("click",function(){parar();ir((i+1)%n)});
+$("b-play").addEventListener("click",function(){if(toca){parar();return}this.setAttribute("aria-pressed","true");this.textContent="Parar";toca=setInterval(function(){ir((i+1)%n)},1800)});
+document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||e.target.id==="rolo")return;if(e.key==="ArrowRight"){parar();ir((i+1)%n)}if(e.key==="ArrowLeft"){parar();ir((i+n-1)%n)}});
+var h=parseInt((location.hash||"").replace("#p",""),10);ir(h>=1&&h<=n?h-1:10);
+})();
+</script>
+</body>
+</html>

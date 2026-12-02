@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validação da segmentação · Transecto BH 2</title>
+<style>
+body{margin:0;background:#14211c;color:#e8efeb;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:28px}
+h1{font-size:20px;margin:0 0 6px}p{margin:6px 0;color:#9fb3aa}
+.q{position:relative;aspect-ratio:1;background:#0c1512;border-radius:8px;overflow:hidden}
+.q img{width:100%;height:100%;display:block}
+.q::before,.q::after{content:"";position:absolute;left:50%;top:50%;pointer-events:none}
+.q::before{width:34px;height:34px;margin:-18px 0 0 -18px;border:2px solid #ff5a3c;border-radius:50%}
+.q::after{width:4px;height:4px;margin:-2px 0 0 -2px;background:#ff5a3c;border-radius:50%}
+button{font:inherit;color:#e8efeb;background:#1b2b25;border:1px solid #2c4038;border-radius:6px;padding:9px 12px;cursor:pointer;text-align:left}
+button:hover{border-color:#9fb3aa}button b{display:inline-block;width:22px;color:#7ac96e}
+.ops{display:grid;gap:8px}.linha{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+progress{width:100%;height:10px}#fim{display:none}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+</style></head><body><main>
+<div>
+  <div class="q"><img id="im" alt="Recorte da foto com um ponto marcado no centro"></div>
+  <p id="pos"></p><progress id="pr" max="1" value="0"></progress>
+</div>
+<div>
+  <h1>O que há exatamente no ponto vermelho?</h1>
+  <p>Classifique só o ponto central, não a cena. Use o teclado: o número da classe. Seta para a esquerda volta um ponto. As respostas ficam guardadas neste navegador; dá para parar e continuar depois.</p>
+  <div class="ops" id="ops"></div>
+  <div class="linha"><button id="volta">← Voltar um</button><button id="baixa">Baixar respostas (CSV)</button></div>
+  <p id="fim">Terminou. Clique em "Baixar respostas (CSV)" e salve o arquivo na pasta <code>_transecto/validacao/</code>, com o nome <code>respostas.csv</code>.</p>
+</div>
+</main>
+<script>
+var P=/*PONTOS*/[], CL=[["1","arvore","Árvore ou palmeira (copa, tronco, galho)"],["2","veg_baixa","Vegetação baixa (grama, arbusto, jardim, trepadeira)"],["3","ceu","Céu ou nuvem"],["4","edificacao","Edificação, muro, grade, viaduto"],["5","via","Pista (asfalto, calçamento da rua)"],["6","calcada","Calçada ou canteiro pavimentado"],["7","veiculos","Veículo (carro, moto, ônibus, bicicleta)"],["8","pessoas","Pessoa"],["9","mobiliario","Poste, fio, placa, semáforo, banco"],["0","outros","Outra coisa ou não dá para dizer"]];
+var CH="transecto2_validacao", R=JSON.parse(localStorage.getItem(CH)||"{}"), i=0;
+while(i<P.length&&R[P[i]])i++;
+function mostra(){var f=i>=P.length;document.getElementById("fim").style.display=f?"block":"none";
+  if(!f){document.getElementById("im").src="img/"+P[i]+".jpg";if(i+1<P.length)new Image().src="img/"+P[i+1]+".jpg"}
+  document.getElementById("pos").textContent=f?"Todos os "+P.length+" pontos classificados.":"Ponto "+(i+1)+" de "+P.length+(R[P[i]]?" (já respondido: "+R[P[i]]+")":"");
+  document.getElementById("pr").value=Object.keys(R).length/P.length}
+function resp(c){if(i>=P.length)return;R[P[i]]=c;localStorage.setItem(CH,JSON.stringify(R));i++;mostra()}
+var o=document.getElementById("ops");CL.forEach(function(c){var b=document.createElement("button");b.innerHTML="<b>"+c[0]+"</b>"+c[2];b.onclick=function(){resp(c[1])};o.appendChild(b)});
+function volta(){if(i>0){i--;mostra()}}
+document.getElementById("volta").onclick=volta;
+document.addEventListener("keydown",function(e){var c=CL.filter(function(x){return x[0]===e.key})[0];if(c)resp(c[1]);else if(e.key==="ArrowLeft")volta()});
+document.getElementById("baixa").onclick=function(){var t="id,classe\n"+P.filter(function(p){return R[p]}).map(function(p){return p+","+R[p]}).join("\n")+"\n";
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="respostas.csv";a.click()};
+mostra();
+</script></body></html>

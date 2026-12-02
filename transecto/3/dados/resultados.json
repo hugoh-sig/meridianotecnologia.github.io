@@ -1,0 +1,220 @@
+{
+ "modelo": "nvidia_segformer-b5-finetuned-ade-640-640",
+ "trechos": 79,
+ "parametros": {
+  "bloco": 10,
+  "reamostragens": 2000,
+  "limiar_d": 0.25,
+  "semente": 20261201,
+  "pareamento_m": 30.0
+ },
+ "H1": {
+  "verde_x_ndvi": {
+   "rho": 0.809,
+   "ic95": [
+    0.611,
+    0.858
+   ],
+   "n": 79
+  },
+  "verde_frente_x_ndvi": {
+   "rho": 0.784,
+   "ic95": [
+    0.579,
+    0.843
+   ],
+   "n": 79
+  }
+ },
+ "pareados": 76,
+ "H2": {
+  "teto_verde_x_ndvi": {
+   "rho": 0.798,
+   "ic95": [
+    0.611,
+    0.861
+   ],
+   "n": 76
+  },
+  "parabrisa_verde_x_ndvi_ed1": {
+   "rho": 0.741,
+   "ic95": [
+    0.441,
+    0.867
+   ],
+   "n": 76
+  },
+  "teto_menos_parabrisa": {
+   "diferenca": 0.057,
+   "ic95": [
+    -0.064,
+    0.186
+   ]
+  },
+  "ndvi_ed3_x_ndvi_ed1": 0.992
+ },
+ "H2b": {
+  "teto_frente_x_ndvi": {
+   "rho": 0.769,
+   "ic95": [
+    0.539,
+    0.852
+   ],
+   "n": 76
+  },
+  "frente_menos_parabrisa": {
+   "diferenca": 0.027,
+   "ic95": [
+    -0.045,
+    0.141
+   ]
+  }
+ },
+ "H3": {
+  "rua_verde": {
+   "rho": 0.908,
+   "ic95": [
+    0.824,
+    0.944
+   ],
+   "icc21": 0.802,
+   "media_teto": 0.201,
+   "media_parabrisa": 0.263
+  },
+  "rua_verde_frente": {
+   "rho": 0.92,
+   "ic95": [
+    0.828,
+    0.959
+   ],
+   "icc21": 0.879,
+   "media_teto": 0.219,
+   "media_parabrisa": 0.263
+  }
+ },
+ "H4": {
+  "discordantes_ed1": 15,
+  "deles_concordam_agora": 7,
+  "concordantes_ed1": 61,
+  "deles_discordam_agora": 6,
+  "discordantes_agora_todos_os_trechos": 14
+ },
+ "exploratorio": {
+  "svf_x_lst": {
+   "rho": 0.363,
+   "ic95": [
+    -0.013,
+    0.647
+   ],
+   "n": 79
+  },
+  "verde_x_lst": {
+   "rho": -0.589,
+   "ic95": [
+    -0.81,
+    -0.144
+   ],
+   "n": 79
+  },
+  "altitude_x_lst": {
+   "rho": -0.448,
+   "ic95": [
+    -0.747,
+    -0.029
+   ],
+   "n": 79
+  },
+  "veiculos_media": 0.091
+ },
+ "validacao": {
+  "respostas": 630,
+  "pontos": 624,
+  "fora_da_conta": {
+   "resposta 'outros'": 6
+  },
+  "acerto_global": 0.893,
+  "ic95": [
+   0.866,
+   0.915
+  ],
+  "por_classe": {
+   "vegetacao": {
+    "sensibilidade": 0.922,
+    "ic95": [
+     0.84,
+     0.964
+    ],
+    "precisao": 0.922,
+    "n_humano": 77
+   },
+   "ceu": {
+    "sensibilidade": 0.99,
+    "ic95": [
+     0.964,
+     0.997
+    ],
+    "precisao": 0.98,
+    "n_humano": 196
+   },
+   "edificacao": {
+    "sensibilidade": 0.826,
+    "ic95": [
+     0.771,
+     0.87
+    ],
+    "precisao": 0.964,
+    "n_humano": 224
+   },
+   "via": {
+    "sensibilidade": 0.939,
+    "ic95": [
+     0.854,
+     0.976
+    ],
+    "precisao": 0.816,
+    "n_humano": 66
+   },
+   "veiculos": {
+    "sensibilidade": 0.851,
+    "ic95": [
+     0.723,
+     0.926
+    ],
+    "precisao": 1.0,
+    "n_humano": 47
+   }
+  },
+  "erros_mais_comuns": [
+   {
+    "humano": "edificacao",
+    "modelo": "outros",
+    "n": 31
+   },
+   {
+    "humano": "calcada",
+    "modelo": "via",
+    "n": 6
+   },
+   {
+    "humano": "veiculos",
+    "modelo": "via",
+    "n": 4
+   },
+   {
+    "humano": "edificacao",
+    "modelo": "via",
+    "n": 3
+   },
+   {
+    "humano": "edificacao",
+    "modelo": "arvore",
+    "n": 3
+   },
+   {
+    "humano": "arvore",
+    "modelo": "edificacao",
+    "n": 3
+   }
+  ]
+ }
+}
